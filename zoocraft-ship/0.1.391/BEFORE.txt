@@ -1,0 +1,6 @@
+072155e66c99ea379c6dcfbf9fb917fae0d78d47aa2620473fe3246ce886adea  addon\docs\Residents_test_plan.md
+f9ba2a389cb6ab16a4bb96164962f319f4d6c0f63b8879f6db8ca2e0216913b4  addon\packs\BP\scripts\contest\tag.js
+b304ed13a1f371c9277a1a4d1c2378d96c48f1216240295ee8dd03ea12f9876a  addon\packs\BP\scripts\contest\tagRules.js
+1aefcb8e8ccaf50456ff1bf3134bd2da71e74f4fb60c8288792baf2aa55727b6  addon\packs\BP\scripts\data\balance.js
+051e0f64858e6c9000f9917f923883d4ab9b5a39e4624f307a73f318746a0e5c  addon\tests\logic.test.mjs
+a3926689ff3bfe325e12f738a22c250ed4f91834ca1e4568cb5fcb8ec60bb2dc  addon\tools\bundle\main.js
