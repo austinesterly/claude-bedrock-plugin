@@ -1,0 +1,83 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.zoocraft.drill_rhyno.walk": {
+      "loop": true,
+      "bones": {
+        "leg0": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 22) * 24",
+            0,
+            0
+          ]
+        },
+        "leg3": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 22) * 24",
+            0,
+            0
+          ]
+        },
+        "leg1": {
+          "rotation": [
+            "-math.cos(query.modified_distance_moved * 22) * 24",
+            0,
+            0
+          ]
+        },
+        "leg2": {
+          "rotation": [
+            "-math.cos(query.modified_distance_moved * 22) * 24",
+            0,
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            "12 + math.sin(query.life_time * 90) * 6",
+            0,
+            "math.sin(query.modified_distance_moved * 22) * 8"
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.modified_distance_moved * 22) * 1.5"
+          ]
+        }
+      }
+    },
+    "animation.zoocraft.drill_rhyno.look_at_target": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "query.property('zoocraft:drilling') ? 24 : math.clamp(query.target_x_rotation, -12, 12)",
+            "query.property('zoocraft:drilling') ? 0 : math.clamp(query.target_y_rotation, -20, 20)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.zoocraft.drill_rhyno.drill": {
+      "loop": true,
+      "bones": {
+        "drill": {
+          "rotation": [
+            0,
+            0,
+            "query.property('zoocraft:drilling') ? query.life_time * 900 : 0"
+          ]
+        },
+        "body": {
+          "position": [
+            "query.property('zoocraft:drilling') ? math.sin(query.life_time * 2400) * 0.15 : 0",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

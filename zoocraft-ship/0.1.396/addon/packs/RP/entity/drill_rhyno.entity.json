@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "zoocraft:drill_rhyno",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zoocraft/drill_rhyno"
+      },
+      "geometry": {
+        "default": "geometry.zoocraft.drill_rhyno"
+      },
+      "animations": {
+        "walk": "animation.zoocraft.drill_rhyno.walk",
+        "look_at_target": "animation.zoocraft.drill_rhyno.look_at_target",
+        "drill": "animation.zoocraft.drill_rhyno.drill"
+      },
+      "render_controllers": [
+        "controller.render.zoocraft.drill_rhyno"
+      ],
+      "scripts": {
+        "scale": "query.is_baby ? 0.4 : 1.0",
+        "animate": [
+          "walk",
+          "look_at_target",
+          "drill"
+        ]
+      }
+    }
+  }
+}

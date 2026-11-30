@@ -1,0 +1,160 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "zoocraft:wild_drill_rhyno",
+      "spawn_category": "creature",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "zoocraft:drilling": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "wild_drill_rhyno",
+          "drill_rhyno",
+          "mob"
+        ]
+      },
+      "minecraft:nameable": {},
+      "minecraft:health": {
+        "value": 80,
+        "max": 80
+      },
+      "minecraft:behavior.tempt": {
+        "priority": 3,
+        "speed_multiplier": 1.1,
+        "within_radius": 14,
+        "items": [
+          "minecraft:cobblestone",
+          "minecraft:stone",
+          "zoocraft:quartzite"
+        ]
+      },
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:collision_box": {
+        "width": 2.2,
+        "height": 2.6
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": false,
+        "avoid_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:movement": {
+        "value": 0.16
+      },
+      "minecraft:jump.static": {},
+      "minecraft:physics": {},
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 6,
+        "interval": 120,
+        "speed_multiplier": 0.9,
+        "xz_dist": 8,
+        "y_dist": 1
+      },
+      "minecraft:behavior.look_at_entity": {
+        "priority": 8,
+        "look_distance": 10,
+        "probability": 0.04,
+        "filters": {
+          "test": "is_family",
+          "subject": "other",
+          "value": "drill_rhyno"
+        }
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 9,
+        "look_distance": 10,
+        "probability": 0.03
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 10
+      },
+      "minecraft:persistent": {},
+      "minecraft:leashable": {},
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": "no"
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "zoocraft:wild": {
+        "minecraft:tameable": {
+          "probability": 0.34,
+          "tame_items": [
+            "minecraft:cobblestone",
+            "minecraft:stone"
+          ],
+          "tame_event": {
+            "event": "zoocraft:on_tame",
+            "target": "self"
+          }
+        }
+      },
+      "zoocraft:tamed": {
+        "minecraft:is_tamed": {},
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": "no"
+            }
+          ]
+        },
+        "minecraft:behavior.follow_owner": {
+          "priority": 4,
+          "speed_multiplier": 1.2,
+          "start_distance": 12,
+          "stop_distance": 5,
+          "can_teleport": false
+        }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "zoocraft:wild"
+          ]
+        }
+      },
+      "zoocraft:on_tame": {
+        "remove": {
+          "component_groups": [
+            "zoocraft:wild"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "zoocraft:tamed"
+          ]
+        }
+      }
+    }
+  }
+}
