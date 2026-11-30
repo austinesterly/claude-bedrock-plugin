@@ -1,0 +1,31 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "zoocraft:fossil_brachio",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "zoocraft:fossil_brachio"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.zoocraft:fossil_brachio.name"
+      },
+      "minecraft:max_stack_size": {
+        "value": 1
+      },
+      "minecraft:rarity": {
+        "value": "rare"
+      },
+      "minecraft:should_despawn": {
+        "value": false
+      },
+      "zoocraft:fossil": {}
+    }
+  }
+}

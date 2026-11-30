@@ -1,0 +1,43 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "zoocraft:fossil_brachio"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "zoocraft:fossil_brachio_skull"
+      },
+      {
+        "item": "zoocraft:fossil_brachio_neck"
+      },
+      {
+        "item": "zoocraft:fossil_brachio_ribcage"
+      },
+      {
+        "item": "zoocraft:fossil_brachio_tail"
+      }
+    ],
+    "result": {
+      "item": "zoocraft:fossil_brachio",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "zoocraft:fossil_brachio_skull"
+      },
+      {
+        "item": "zoocraft:fossil_brachio_neck"
+      },
+      {
+        "item": "zoocraft:fossil_brachio_ribcage"
+      },
+      {
+        "item": "zoocraft:fossil_brachio_tail"
+      }
+    ]
+  }
+}

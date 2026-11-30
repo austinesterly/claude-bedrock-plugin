@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "zoocraft:fossil_ptero_display",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zoocraft/fossil_bone"
+      },
+      "geometry": {
+        "default": "geometry.zoocraft.fossil_ptero"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

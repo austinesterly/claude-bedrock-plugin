@@ -1,0 +1,43 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "zoocraft:fossil_trex"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "zoocraft:fossil_trex_skull"
+      },
+      {
+        "item": "zoocraft:fossil_trex_ribcage"
+      },
+      {
+        "item": "zoocraft:fossil_trex_leg"
+      },
+      {
+        "item": "zoocraft:fossil_trex_tail"
+      }
+    ],
+    "result": {
+      "item": "zoocraft:fossil_trex",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "zoocraft:fossil_trex_skull"
+      },
+      {
+        "item": "zoocraft:fossil_trex_ribcage"
+      },
+      {
+        "item": "zoocraft:fossil_trex_leg"
+      },
+      {
+        "item": "zoocraft:fossil_trex_tail"
+      }
+    ]
+  }
+}

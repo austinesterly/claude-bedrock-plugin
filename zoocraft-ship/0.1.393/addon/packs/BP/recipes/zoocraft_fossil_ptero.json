@@ -1,0 +1,43 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "zoocraft:fossil_ptero"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "zoocraft:fossil_ptero_skull"
+      },
+      {
+        "item": "zoocraft:fossil_ptero_wing"
+      },
+      {
+        "item": "zoocraft:fossil_ptero_ribcage"
+      },
+      {
+        "item": "zoocraft:fossil_ptero_claw"
+      }
+    ],
+    "result": {
+      "item": "zoocraft:fossil_ptero",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "zoocraft:fossil_ptero_skull"
+      },
+      {
+        "item": "zoocraft:fossil_ptero_wing"
+      },
+      {
+        "item": "zoocraft:fossil_ptero_ribcage"
+      },
+      {
+        "item": "zoocraft:fossil_ptero_claw"
+      }
+    ]
+  }
+}
