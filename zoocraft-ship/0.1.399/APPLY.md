@@ -3,8 +3,8 @@
 Apply on 0.1.398 as built (if 0.1.398 isn't in yet, apply it first by its own APPLY.md, then this, then run build.cmd once for both).
 
 Everything under `addon\` in this folder is the exact file the add-on should hold
-(17 files: 11 replace ones 0.1.398 has, 6 are new; no manifests). `SHA256SUMS.txt` has the SHA-256 of each file;
-`BEFORE.txt` has the SHA-256 of the 11 files it replaces, as the laptop has them after 0.1.398. Paths in both are
+(15 files: 10 replace ones 0.1.398 has, 5 are new; no manifests). `SHA256SUMS.txt` has the SHA-256 of each file;
+`BEFORE.txt` has the SHA-256 of the 10 files it replaces, as the laptop has them after 0.1.398. Paths in both are
 relative to the folder that holds `addon\` (this folder, and the ZooCraft Tychoon folder on the laptop). Nothing is
 removed.
 
