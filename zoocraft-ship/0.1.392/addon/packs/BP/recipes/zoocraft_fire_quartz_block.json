@@ -1,0 +1,29 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "zoocraft:fire_quartz_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "##",
+      "##"
+    ],
+    "key": {
+      "#": {
+        "item": "zoocraft:fire_quartz_shard"
+      }
+    },
+    "result": {
+      "item": "zoocraft:fire_quartz_block",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "zoocraft:fire_quartz_shard"
+      }
+    ]
+  }
+}

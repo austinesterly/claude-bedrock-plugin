@@ -1,0 +1,27 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "zoocraft:fire_quartz_shard",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "zoocraft:fire_quartz_shard"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.zoocraft:fire_quartz_shard.name"
+      },
+      "minecraft:max_stack_size": {
+        "value": 64
+      },
+      "minecraft:rarity": {
+        "value": "epic"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "zoocraft:crumbled_rock",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zoocraft/crumbled_rock"
+      },
+      "geometry": {
+        "default": "geometry.zoocraft.crumbled_rock"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}
