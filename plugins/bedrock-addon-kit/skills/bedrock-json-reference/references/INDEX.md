@@ -1,6 +1,6 @@
 # JSON reference index
 
-Generated 2026-11-23.
+Generated 2026-11-30.
 
 | File | Covers | Size |
 |---|---|---|

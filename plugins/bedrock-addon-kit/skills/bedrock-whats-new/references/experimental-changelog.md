@@ -1,6 +1,6 @@
 # Experimental and upcoming features in recent changelogs (generated)
 
-Generated on **2026-11-23** from feedback.minecraft.net (official Zendesk API). Each release lists its "Experimental ..." sections word for word, then other bullets that mention an experiment or beta (often a feature graduating out of an experiment). Newest first. Toggle names are as Mojang writes them in world settings > Experiments.
+Generated on **2026-11-30** from feedback.minecraft.net (official Zendesk API). Each release lists its "Experimental ..." sections word for word, then other bullets that mention an experiment or beta (often a feature graduating out of an experiment). Newest first. Toggle names are as Mojang writes them in world settings > Experiments.
 
 ## Minecraft Beta & Preview - 26.70.26 (2026-11-17)
 
