@@ -1,0 +1,32 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.zoocraft.athlete": {
+   "arrays": {
+    "geometries": {
+     "Array.teams": [
+      "Geometry.t0",
+      "Geometry.t1"
+     ]
+    }
+   },
+   "geometry": "Array.teams[q.property('zoocraft:team')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "ball": "q.property('zoocraft:ball') > 0"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.zoocraft.ball": {
+   "arrays": {
+    "geometries": {
+     "Array.kinds": [
+      "Geometry.k0",
+      "Geometry.k1"
+     ]
+    }
+   },
+   "geometry": "Array.kinds[q.property('zoocraft:kind')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  }
+ }
+}

@@ -33,7 +33,7 @@ Ideas for the halls, open to change:
 - Basketball: the Lions' Den, a hardwood court with stands, Don L.'s team colours. BUILT in 0.1.408 (below).
 - Hockey: a frozen lake in an ice cave.
 - Volleyball: a beach cove at sunset.
-- Dodgeball: Don L.'s "Lava Dodgeball", a glass floor over lava.
+- Dodgeball: Don L.'s "Lava Dodgeball", a glass floor over lava. BUILT in 0.1.409 (below).
 - Soccer: a green stadium with stands.
 - Football: a gridiron under lights.
 - Capture the Flag: two forts across a wooded valley.
@@ -71,6 +71,33 @@ The game. The lectern opens a menu: how to play, and a game of one on one, full 
 Measured on Mojang's server (1.26.66), no errors in the log: the arena builds and matches its plan block for block (6,533 blocks); updating a world that has the 0.1.407 clubhouse takes the bars and the far wall away; whole games on all three tiers start, score, reach the buzzer, go to next-basket-wins when level, end, and place the trophy; set shots from 3 blocks went in 10 of 10, from the three point line 7 of 10, perfect jump shots from 9 blocks 8 of 8, from 16 blocks 0 of 6.
 
 Not seen by anyone yet (the test server shows no picture and plays no sound): the hoop's ring and net, the rival's poses and dribble, the ball's spin, the ball in a hand, every sound. The test plan lists them.
+
+## Dodgeball: the Crucible (0.1.409, Claude's design)
+
+Don L.: "I invented Lava Dodgeball last week. It worked great for about four seconds."
+
+The place. The red tunnel opens into a roofed hall of blackstone, 36 by 37 blocks. The court is glass, 26 by 15, with white glass lines and a red glass line two blocks wide across its middle; under every block of it is lava, so the floor glows. A low wall of polished and gilded blackstone rings the court with one gap, facing the tunnel. Three steps of red and dark nether brick seats run down each side. Both side walls have windows of lava behind orange glass between basalt pillars. The far wall carries a flame 15 by 9 in red, orange and yellow with a white-hot heart, and over it a scoreboard of lamps. Shroomlights are set in the roof.
+
+Safe by construction: every lava block is shut in on all six sides by stone or glass (a test checks each one), the lava goes in last when the hall is built, and an older hall is emptied from the top down. On the test server: 502 lava blocks, none out of place, no fire.
+
+Nothing leaves the court: over the low wall is an unseen wall, with an unseen roof nine blocks up.
+
+Playing.
+- Five balls, always: two at each end and one on the red line. Walk into a ball to pick it up; use it to throw it hard where you look (it drops a little: look up for a long throw).
+- A thrown ball that reaches someone before it touches the floor or a wall is a hit. A ball that has touched anything is dead and can be picked up.
+- With nobody at the scorer's table the court is free play.
+
+The game. The lectern opens a menu: how to play, and a game against a squad of three, three minutes. You have three lives; each of them is out when hit. Each side keeps to its own half: half a second over the red line costs a life. Hit all three and you win; lose three lives and they do. When the clock runs out, whoever has more left wins (lives against players); level, the next hit wins.
+- Crouch to let a high ball pass over you.
+- A catch: empty handed, facing the ball, crouch in the half second before it arrives. The ball is yours and the thrower is out.
+- The squad runs for the balls on its half, weaves and never stands still, and takes turns to throw: the one whose turn it is comes forward, stands still with its arm drawn back, and throws. It cannot dodge while it winds up. That is the moment to hit it.
+- A rival that sees your throw coming steps off its line after a moment. The better squads see more, react sooner, keep back while you hold a ball, leave a ball lying under your nose, and now and then catch your throw, which costs you a life.
+
+The squads: the Rookies (slow lobs, poor aim, a long wind-up near the line), the Pros, the All-Stars (hard throws aimed exactly where you are running, a short wind-up from well back). Each one beaten opens the next and puts a trophy block on the Dodgeball plinth in the clubhouse: copper, iron, gold.
+
+Played on the test server with a test player: whole games against all three squads, hits, ducks, catches that put the thrower out, sudden death, the red line, walking off, and the hall rebuilt over an older one. A perfect test player beats the Rookies and the Pros without losing a life and the All-Stars with one life left: tell me after playing how each feels.
+
+Shared kit (so later games cost almost no files): the ball in a hand, sounds and "said once" lines are in sports/kit.js; the dodgeball is a second kind of the one ball entity and the squad a second team of the one athlete, each painted from its own part of one shared picture.
 
 ## Files
 
