@@ -37,7 +37,7 @@ Ideas for the halls, open to change:
 - Soccer: a green stadium with stands.
 - Football: a gridiron under lights.
 - Capture the Flag: two forts across a wooded valley.
-- Kickball: a schoolyard sandlot.
+- Kickball: a schoolyard sandlot. BUILT in 0.1.410 (below).
 
 "etc.": there is room to add more games later.
 
@@ -99,10 +99,41 @@ Played on the test server with a test player: whole games against all three squa
 
 Shared kit (so later games cost almost no files): the ball in a hand, sounds and "said once" lines are in sports/kit.js; the dodgeball is a second kind of the one ball entity and the squad a second team of the one athlete, each painted from its own part of one shared picture.
 
+## Kickball: the Sandlot (0.1.410, Claude's design)
+
+The place. The cyan tunnel (north-west) opens onto a schoolyard under the open sky, 52 by 52 blocks. Behind you are the school's brick walls with lit windows; in their corner is a blacktop with hopscotch and four square, a tree, and the scorer's table. The field is a diamond with home plate nearest the tunnel: a round sand infield, white wool bases fourteen blocks apart set flush in the ground, a pitcher's mound in the middle, white foul lines, and striped grass out to a curved board fence with a yellow top, 35 blocks from home plate and three high. Iron bars five high stand behind the plate as a backstop, with three rows of seats and a bench beside them. The scoreboard is on the west fence: runs on the left, a lamp for each strike, outs on the right. Lamps nobody can see light the whole yard at night.
+
+Nothing leaves the yard on foot except by the tunnel; a ball that leaves it comes back.
+
+Playing with nobody at the scorer's table: one red ball lies in the infield. Run into it to kick it where you look; look up for height, take a run-up for distance.
+
+The game. The lectern opens a menu: how to play, and a game against seven in the field. You are the kicker, every time.
+- The pitcher rolls the ball at home plate. Run into it to kick it. A pitch you let go by is a strike; three strikes is an out.
+- Then run the bases in order: first is on your right, then second, third and home. A ping says you touched one.
+- Out: a fielder catches the kick before it lands; the ball is held on the base you are bound for before you get there; a fielder holding the ball touches you off a base. Three outs ends the game.
+- Safe: stop on a base and, once the ball is back with the pitcher, a teammate in cyan takes the base for you and you go back to kick again. Teammates run on a base for every base you reach. Everyone who gets home is a run.
+- Two steps off a base you are bound for the next one; within two you may step back.
+- A kick that comes down outside the white lines is a foul: nothing counts, no strike.
+- Over the fence without a bounce is a home run and everybody scores. Over it on the bounce is two bases.
+
+How the seven think. The one who can reach the ball soonest goes for it, by working out where it will be, and waits under a high one where it will come down. Each baseman covers a base, the one ahead of the runner first; the pitcher covers the plate, or first when the first baseman has gone for the ball; the outfielders who are not chasing back the play up. Whoever picks it up tags a runner within reach, runs it to the base if that is quicker, or winds up and throws to whoever covers the base ahead of the runner. Poorer sides throw wide now and then and drop more catches. With nothing to be had the ball goes back to the pitcher with an easy toss.
+
+The sides: the Rookies (3 runs to win), the Pros (4), the All-Stars (5). Each is faster, sees the kick sooner, throws harder and straighter, catches more, and pitches faster; the better two sometimes bounce the pitch. Each one beaten opens the next and puts a trophy block on the Kickball plinth in the clubhouse: copper, iron, gold.
+
+How they played against a test player on the test server: one that kicks anywhere beat the Rookies most games, the Pros about one game in three and never the All-Stars; against the All-Stars only grounders placed in the gap between the pitcher and third got on base every time. The Rookies throw slowly after a long wind-up, so most grounders beat the throw to first; the Pros and the All-Stars throw you out at first on any grounder hit straight at an infielder.
+
+Tuned on the test server: looking level, a kick skims the ground and is down before it reaches the infielders (the skill is to put it between them); looking up a little is a line drive or a fly they can catch; a standing kick stays in the infield; a sprint reaches the fence but cannot clear it, however hard the pitch; a sprint and a jump, looking well up, is a home run.
+
+Found and fixed while playing there: Bedrock calls bricks `minecraft:brick_block` (the yard would not build); a pitch slowed like a kicked ball and died before the plate (a pitch now rolls on); a throw back to the pitcher with no play on rolled by and the next pitch never came (the ball is now looked after between plays too); a dropped catch at the fence hopped over it (it now falls at the fielder's feet); a kick with a level look was a line drive straight into an infielder's hands four times in ten (a level look now keeps it on the ground); a sprint alone cleared the fence off the All-Stars' fast pitch (a fast pitch now adds no more than a slow one); a bounced pitch met in the air with a level look was a line drive the All-Stars caught nine times in ten (a ball kicked in the air is now knocked down, so a level look still means a grounder); a teammate could come home with the winning run while a high kick was still in the air (runs now wait until the kick is down and fair).
+
+Cost: no new files in the pack. The kickball is a third kind of the one ball (bigger, nine across), the fielders and the teammates are a third and fourth kit on the one sheet. Nobody ever holds the kickball, so it is not an item.
+
 ## Files
 
 - packs/BP/scripts/sports/hubRules.js (the plan), sports/hub.js (the portal, the build, the way there and back)
 - Basketball: sports/ballRules.js and sports/ball.js (any ball), sports/athleteRules.js (how a rival moves and thinks), sports/basketballRules.js (the den, the boards, the rules), sports/basketball.js (the game); BP/entities/ball.json and athlete.json, BP/blocks/hoop.json, BP/items/basketball.json
+- Dodgeball: sports/dodgeballRules.js, sports/dodgeball.js, sports/kit.js; BP/items/dodgeball.json
+- Kickball: sports/kickballRules.js (the yard, the board, the kick, the fielders' thinking), sports/kickball.js (the game)
 - packs/BP/dimensions/sports.json, packs/BP/biomes/sports_dream.biome.json, packs/RP/biomes/sports_dream.client_biome.json
 - packs/BP/blocks/sports_portal.json, packs/RP/textures/blocks/zoocraft/sports_portal.png
 - Don L.'s reward `sports_dream` and his line `dream` in data/residents.js; BALANCE.sports
