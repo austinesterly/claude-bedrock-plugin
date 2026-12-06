@@ -32,7 +32,7 @@ Ideas for the halls, open to change:
 
 - Basketball: the Lions' Den, a hardwood court with stands, Don L.'s team colours. BUILT in 0.1.408 (below).
 - Hockey: a frozen lake in an ice cave.
-- Volleyball: a beach cove at sunset.
+- Volleyball: a beach cove at sunset. BUILT in 0.1.412 (below).
 - Dodgeball: Don L.'s "Lava Dodgeball", a glass floor over lava. BUILT in 0.1.409 (below).
 - Soccer: a green stadium with stands.
 - Football: a gridiron under lights.
@@ -151,6 +151,31 @@ Found and fixed on the way: at first a touch from any of them tagged you, and on
 
 Cost: no new files in the pack but the two scripts. The flags are two more kinds of the one ball (a pole with a cloth), the band and the keeper two more kits on the one sheet. A flag is never held, so it is not an item.
 
+## Volleyball: the Cove (0.1.412, Claude's design)
+
+The place. The yellow tunnel (south) opens onto a beach at sunset between two cliffs of banded red, orange and white rock. A boardwalk of the clubhouse's wood, then sand on a bed of sandstone, a fenced court eleven blocks wide and nine deep either side of a net of iron bars two blocks high, and the sea behind the far end with a road of light on it. The whole far wall is the sky going down: bands of yellow, orange, pink, magenta, purple and blue, and a half disc of sun thirteen blocks across sitting on the water. Six palms, four umbrellas over towels and eight lanterns stand on the beach outside the fence. A scoreboard is set in each cliff face. The fence is a rail you see over with an unseen wall and roof on it, so a ball never leaves; unseen walls run from the net's posts to the fence, so nobody and no ball goes round the net. 6,665 blocks.
+
+The game. You and a partner in yellow against two in coral. First to seven, two ahead, or the first to ten. The side that wins the point serves.
+- Nobody holds the ball. A body the ball comes within reach of plays it, and what the body was doing decides how. There is no button to press: the game is being where the ball comes down, jumping to meet it, and looking where it should go.
+- On the sand you pass: a side's first touch goes up toward the net, the second is set high beside the net on the partner's side, the third is lobbed over where you look.
+- In the air you hit: the hardest ball that still clears the net from where it was met, where you look. Level sends it deep, down drops it short, left and right as you face.
+- Three touches a side, and nobody twice running, so you and your partner take turns. The first touch can be dived for (a longer reach).
+- To serve, walk up to the ball on the yellow mark: it is tossed straight up. Meet it on the sand for a soft serve, in the air for a hard one.
+- Green sparks on the sand show where the ball will land.
+- With no game on, the ball lies on the mark for anybody to hit about.
+
+The tell. This is what makes a hard hit something to read and not a coin toss. An athlete going up to hit chooses its spot half a second before, turns and looks straight at it, and hits exactly there. A hit is in the air about three quarters of a second, so reading the look and moving at once gets you to it; your partner covers the front or the back, whichever you are not in.
+
+The sides: the Rookies, the Pros, the All-Stars. Each runs faster, sees a ball sooner after it is hit, passes and sets truer, hits harder and nearer the lines, finds the empty sand better, and lobs the third ball from the sand less often (six in ten, one in four, one in sixteen). None hits as hard as a player who jumps, and none outruns one. Your partner is as good as a Pro and no better. Each side beaten opens the next and puts a trophy block on the Volleyball plinth in the clubhouse: waxed copper, iron, gold.
+
+On the test server (1.26.66, a scripted player that runs to the sparks, jumps for sets and looks at open sand): the Cove built exactly as planned (6,665 blocks, none wrong, none extra, the sea 143 blocks of still water, no sand fallen), and built again cleanly over an older plan with junk in it. Hitting the free ball about worked with no game on. Rookies: a player who rarely jumps won 7 to 2 in 136 seconds. Pros: one who jumps most of the time won 7 to 5 in 178 seconds. All-Stars: one who jumps nearly always and reads the look won 9 to 7 in 226 seconds (it went past seven because nobody was two ahead) and 7 to 3 in 182 seconds; before the jump fix, with their hits coming flatter, the same player lost one 5 to 7. Rallies ran six to eight touches on average and up to nineteen. Every kind of touch was seen on both sides, both boards read as drawn at every point, the copper trophy stood on the plinth after the first win, nobody got stuck and the log stayed clean. Offline, sixteen games each: a careless player beats the Rookies every time and the Pros about half the time and never the All-Stars; a good one always beats the Pros and the All-Stars about a third of the time; a very good one beats everybody.
+
+Why it is built this way. A held ball with a throw button would have been basketball again on sand. Volleyball is the one game where nobody may hold the ball, so here nobody can: the only things a player does are move, jump and look, and those three decide everything. The net is two blocks high and not three because at three a jumper meets the ball no higher than the net and every hit is a slow lob.
+
+Found and fixed on the way: a set rising past the one who made it was touched again at once by their partner standing beside them (a ball a partner has just touched cannot be touched for eight ticks, and whoever passed now waits a run-up away to one side); hits arrived in a third of a second and always scored (a ball hit downward is held to a top speed, the defenders stand one up and one back, and a first touch may be dived for); the All-Stars' hits still always scored (the tell); on the test server the athletes jumped only 0.87 of a block where a player jumps 1.25, because an upward push loses a tick of fall before it moves a body, and so met every set on the way down, low (the push is now made that much bigger and their jump is a player's); the ball rolled a long way on the sand after landing (it now all but stops).
+
+Cost: no new files in the pack but the two scripts. The volleyball is one more kind of the one ball, the two kits two more teams on the one sheet (which is now full: eight kits), the ready-to-dig stance one more pose. The ball is never held, so it is not an item.
+
 ## Files
 
 - packs/BP/scripts/sports/hubRules.js (the plan), sports/hub.js (the portal, the build, the way there and back)
@@ -158,6 +183,7 @@ Cost: no new files in the pack but the two scripts. The flags are two more kinds
 - Dodgeball: sports/dodgeballRules.js, sports/dodgeball.js, sports/kit.js; BP/items/dodgeball.json
 - Kickball: sports/kickballRules.js (the yard, the board, the kick, the fielders' thinking), sports/kickball.js (the game)
 - Capture the flag: sports/flagRules.js (the valley, the ground the band runs by and its way round things, the lunge, the band's and the keeper's thinking, who is tagged), sports/flag.js (the game)
+- Volleyball: sports/volleyRules.js (the cove, the boards, the ball's way, what a touch does, who may touch, the athletes' thinking and the tell), sports/volley.js (the game)
 - packs/BP/dimensions/sports.json, packs/BP/biomes/sports_dream.biome.json, packs/RP/biomes/sports_dream.client_biome.json
 - packs/BP/blocks/sports_portal.json, packs/RP/textures/blocks/zoocraft/sports_portal.png
 - Don L.'s reward `sports_dream` and his line `dream` in data/residents.js; BALANCE.sports
