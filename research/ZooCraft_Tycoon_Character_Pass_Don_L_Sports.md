@@ -34,7 +34,7 @@ Ideas for the halls, open to change:
 - Hockey: a frozen lake in an ice cave.
 - Volleyball: a beach cove at sunset. BUILT in 0.1.412 (below).
 - Dodgeball: Don L.'s "Lava Dodgeball", a glass floor over lava. BUILT in 0.1.409 (below).
-- Soccer: a green stadium with stands.
+- Soccer: a green stadium with stands. BUILT in 0.1.413 (below).
 - Football: a gridiron under lights.
 - Capture the Flag: two forts across a wooded valley. BUILT in 0.1.411 (below).
 - Kickball: a schoolyard sandlot. BUILT in 0.1.410 (below).
@@ -176,6 +176,32 @@ Found and fixed on the way: a set rising past the one who made it was touched ag
 
 Cost: no new files in the pack but the two scripts. The volleyball is one more kind of the one ball, the two kits two more teams on the one sheet (which is now full: eight kits), the ready-to-dig stance one more pose. The ball is never held, so it is not an item.
 
+## Soccer: the Emerald (0.1.413, Claude's design)
+
+The place. The lime tunnel (north-east) comes out at the corner of a stadium of grey stone trimmed with emerald. The pitch is thirty-five blocks long and twenty-three wide, mown in stripes of moss and green, with white lines, a centre circle and a box at each end. Each goal is seven blocks wide and three high, white posts and a net of iron bars under a glass top. Stands seven rows deep run down both long sides and a terrace stands behind the near goal, their seats a check of white, lime and green. A scoreboard hangs over each end and four floodlight masts stand at the corners. A board one block high runs round the whole pitch with an unseen wall and roof on it, so the ball never leaves and there are no throw-ins or corners: you play it off the boards, as in an indoor game. You walk in over the board by the gate between two lime posts; the scorer's table stands just outside it. 10,910 blocks.
+
+The game. Four against four: you, two partners in lime and your keeper in black, against three in blue and their keeper in orange. You attack the far goal. First to three goals, or whoever has more when four minutes are up. Level then: two more minutes and the next goal wins; still level, a draw.
+- Nobody picks the ball up but the keepers. Whoever reaches a free ball has it: it stays at their feet and runs ahead the way they look. With the ball you run a little slower, so a chaser can catch you.
+- Jump to kick. The ball goes where you look: level is a hard drive along the turf, up is a lofted ball, well down is a soft push. Look at a partner and the ball is weighted to arrive at their feet.
+- You take the ball from one of them by getting to it in front of them. From behind or beside, their body is in the way. A pass you step into is yours.
+- They take the ball from you only by a tackle (below).
+- A ball too hard for an athlete to take comes off them, so a drive at a crowd rebounds.
+- A keeper who gets to the ball holds it over their head a moment and throws it to a free partner, and comes off the line to smother a ball brought into the box.
+- After a goal the side that let it in kicks off from the centre spot. If the kick-off is yours and you leave it ten seconds, a partner takes it and plays it to you.
+- With no game on, the ball lies on the centre spot for anybody to dribble and shoot.
+
+The tackle. As in the Vale, nothing is taken from you by a body brushing past. A rival who wants the ball stops, crouches for about half a second, then rushes straight down the line it chose and rests afterwards. The crouch is the warning: turn out of the line or pass before the rush comes. Better sides crouch for less time, rush faster, aim further ahead of where you are going and rest less. A shot is shown the same way: the shooter plants and swings a leg back before it strikes.
+
+The sides: the Rookies, the Pros, the All-Stars. Each runs faster, thinks sooner, passes truer, shoots harder and nearer the posts, presses from further off, takes a harder ball cleanly and has a quicker keeper. None outruns a player without the ball. Your partners are about as good as Pros. Each side beaten opens the next and puts a trophy block on the Soccer plinth in the clubhouse: waxed copper, iron, gold.
+
+On the test server (1.26.66, a scripted player that runs onto the ball, dribbles at the far goal, turns out of a tackle it sees and shoots at the open side, at three levels of care): the Emerald built exactly as planned (10,910 blocks, none wrong, none extra), and built again cleanly over an older plan with junk in it. With no game on, taking the ball, dribbling, a jump kick, a goal and the ball laid back on the spot all worked, as did walking in over the board at the gate. Rookies: beaten 3 to 0 every time in about half a minute of play (they are meant to be the easy side; a person aiming by eye will take longer than the script). Pros: a careful player won 3 to 0 twice in about a minute; a careless one won one 3 to 0 before the Pros were made sharper and lost one 0 to 3 after. All-Stars: a very good player won 3 to 1 and 3 to 2 (nearly three minutes, forty passes, twenty shots saved), a careful one won 3 to 0 in three minutes with their own keeper saving six, a careless one lost 0 to 3 with eleven balls lost to tackles. A game stopped level at full time went to extra time and ended a draw; a win on time worked; a partner took a kick-off the player left and passed "to YOU"; walking away called the game off; both boards read as drawn; the copper and iron trophies stood on the plinth; nobody got stuck and the log stayed clean. Offline, sixteen games each: a careless player always beats the Rookies, beats the Pros a little over half the time and the All-Stars about a third of the time; a careful one always beats the Pros and nearly always the All-Stars.
+
+Why it is built this way. The ball at your feet with no button is the same idea as the Cove (the game is where you are, when you jump and where you look), turned from the air to the ground. The boards are there because a ball going out every few seconds, with throw-ins and corners to stage, would have made a stop-start game; kept in, it is quick and the walls are part of the play. Goals are seven wide because at five a keeper standing in the middle covered all of it.
+
+Found and fixed on the way: at first you could take the ball from anybody by touching it, so a player took it thirty to fifty times a game and the rivals never got to attack (now only from in front of them, and bodies cannot pass through each other in the offline games either); keepers saved nearly everything (wider goals, slower Rookie keeper); a careless player then beat the Pros three nil on the test server (the Pros tackle sooner and faster and their keeper is quicker); Rookie games were over in under forty seconds (a better Rookie keeper); after a goal the ball bounced back out of the net onto the pitch (a ball that goes in now loses nearly all its speed and lies in the net); a player who stayed at the scorer's table saw a partner kick off without them and the game called off at once (now nobody kicks off until the player is on the grass, and there are 45 seconds to get there).
+
+Cost: no new files in the pack but the two scripts. The soccer ball is one more kind of the one ball. The athletes' sheet was full, so it is now twice as wide (1024 by 64) and carries twelve kits with room for sixteen; the four new ones are the two teams and their keepers. Two more poses: the leg swung back, and the crouch. The ball is never held, so it is not an item.
+
 ## Files
 
 - packs/BP/scripts/sports/hubRules.js (the plan), sports/hub.js (the portal, the build, the way there and back)
@@ -184,6 +210,7 @@ Cost: no new files in the pack but the two scripts. The volleyball is one more k
 - Kickball: sports/kickballRules.js (the yard, the board, the kick, the fielders' thinking), sports/kickball.js (the game)
 - Capture the flag: sports/flagRules.js (the valley, the ground the band runs by and its way round things, the lunge, the band's and the keeper's thinking, who is tagged), sports/flag.js (the game)
 - Volleyball: sports/volleyRules.js (the cove, the boards, the ball's way, what a touch does, who may touch, the athletes' thinking and the tell), sports/volley.js (the game)
+- Soccer: sports/soccerRules.js (the stadium, the boards, the ball on the turf, the dribble, the kick, who takes the ball, the tackle, the athletes' and keepers' thinking), sports/soccer.js (the game)
 - packs/BP/dimensions/sports.json, packs/BP/biomes/sports_dream.biome.json, packs/RP/biomes/sports_dream.client_biome.json
 - packs/BP/blocks/sports_portal.json, packs/RP/textures/blocks/zoocraft/sports_portal.png
 - Don L.'s reward `sports_dream` and his line `dream` in data/residents.js; BALANCE.sports
