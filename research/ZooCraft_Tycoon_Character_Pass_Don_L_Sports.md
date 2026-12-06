@@ -36,7 +36,7 @@ Ideas for the halls, open to change:
 - Dodgeball: Don L.'s "Lava Dodgeball", a glass floor over lava. BUILT in 0.1.409 (below).
 - Soccer: a green stadium with stands.
 - Football: a gridiron under lights.
-- Capture the Flag: two forts across a wooded valley.
+- Capture the Flag: two forts across a wooded valley. BUILT in 0.1.411 (below).
 - Kickball: a schoolyard sandlot. BUILT in 0.1.410 (below).
 
 "etc.": there is room to add more games later.
@@ -128,12 +128,36 @@ Found and fixed while playing there: Bedrock calls bricks `minecraft:brick_block
 
 Cost: no new files in the pack. The kickball is a third kind of the one ball (bigger, nine across), the fielders and the teammates are a third and fourth kit on the one sheet. Nobody ever holds the kickball, so it is not an item.
 
+## Capture the flag: the Vale (0.1.411, Claude's design)
+
+The place. The purple tunnel (south-west) opens onto a valley under the open sky, 52 by 52 blocks with its corners cut off, between rock walls that are mossy low down and turfed on top. It runs corner to corner. Your fort is right inside the way in: a ring of pale logs three high with four ways through, a purple floor, a white ring, and your purple flag on a stand in the middle. Their fort is the same at the far end with a yellow floor and a gold flag with a white star. Across the middle runs the brook: three columns of pale blue glass lit from underneath, which you walk over. Each half is the other's twin (oaks on yours, birches on theirs): ten trees whose leaves start four blocks up so nothing catches a jump, three piles of rock, three low walls of hay, and a winding path. The scorer's table is by the way in and the board is in the north wall.
+
+The game. You and a keeper against a band of three. Walk onto their flag's stand to take it and carry it into your own fort's white ring: a capture. Three captures wins, or the most when five minutes are up; level at the end, two more minutes and the next capture wins.
+- The brook is the line. On their side their guard and their rover can tag you, but only by a lunge (below): their flag goes back if you had it, and you can do nothing until you touch your own fort. On your side you tag them by touching them, and your keeper by lunging. Nobody is tagged on the brook.
+- A flag is heavy: you run a little slower while you carry it.
+- They cannot jump, so the hay walls are yours to leap and theirs to go round.
+
+The lunge. This is what makes it a game of reading and stepping, not a foot race. None of them can outrun a sprinting player, so they tag only by lunging. One who means to stops and crouches facing the line it will take (a creak), then rushes straight down that line (a whoosh) and cannot turn; after it, it stands a few seconds out of breath. Its line is set at the moment it crouches, so turning off the line once you see the crouch makes it miss, and the seconds it stands winded are when you go past. Only the rush itself tags: one walking, standing or winded can be brushed past, so every tag is one you were shown first. Nobody crouches at somebody standing on the brook, and a rush stops at the bank.
+
+The band. The guard stands on a ring round its flag, always between you and it. The rover waits six blocks back from the brook, level with you, and goes after whoever comes near; the guard and the rover never cross the brook. The runner waits its turn, crosses by one of three ways and goes for your flag, swerving round your keeper if it is good enough; with the flag it runs home. Your keeper stands between your flag and whoever comes and lunges the same way; its lunges are not always true, so the Rookies' runner gets by now and then.
+
+The bands: the Rookies, the Pros, the All-Stars. Each runs faster, crouches for less time (14, 9 and 7 twentieths of a second), rushes faster, gets its breath back sooner (3, 2 and 1.3 seconds), and aims its rush further ahead of you: the Rookies nearly at where you are, the All-Stars exactly where you would be if you ran on. The better two's runners step out of the keeper's lunge. The All-Stars' rover follows you all the way to their fort, and comes for your flag too if you stay home for ten seconds. Each band beaten opens the next and puts a trophy block on the Capture the Flag plinth in the clubhouse: copper, iron, gold.
+
+On the test server (1.26.66, a scripted player that sprints, sidesteps a crouch and runs the flag home): the Vale built exactly as planned (5,836 blocks, none wrong, none extra, every walkable column walkable), and built again cleanly over an older plan. Rookies lost 3 to 0 in 86 seconds (20 lunges, 2 tags). Pros lost 3 to 1 in 106 seconds (22 lunges, 5 tags). All-Stars: a player who reads every crouch quickly won 3 to 1 in 52 seconds without being tagged (12 lunges); one who reads most of them won 3 to 2 in 141 seconds and was tagged 8 times in 31 lunges; one who never left home lost 0 to 3 in 76 seconds to their raiders. No script errors, nobody stuck, the board, trophies and flags as drawn. Not seen by anyone yet: the crouch pose, both kits, the flags on their stands and overhead, the brook's glow, the sounds.
+
+Why the lunge. My first version had the band simply run you down. Tried offline against scripted players it was a cliff: any band slower than a certain speed never tagged anybody, any band faster always did, and nothing a player did changed it. A lunge that shows itself first gives every band a way to tag a careless player and every player a way to beat even the All-Stars.
+
+Found and fixed on the way: at first a touch from any of them tagged you, and on the test server the All-Stars tagged a player ten times out of ten just after the flag was taken, by standing in the doorway (now only a rush tags); the rover first waited three blocks from the brook, so its rush began at arm's length the moment a foot left the glass and nobody got across (it now waits six back, the whole length of a lunge); the crouch was first triggered by where the band last saw you, which made it start late and closer for the slower-witted bands (it now starts at the same distance for all); turf under logs, rocks and hay died on the test server and no longer matched the plan (there is earth under them from the start).
+
+Cost: no new files in the pack but the two scripts. The flags are two more kinds of the one ball (a pole with a cloth), the band and the keeper two more kits on the one sheet. A flag is never held, so it is not an item.
+
 ## Files
 
 - packs/BP/scripts/sports/hubRules.js (the plan), sports/hub.js (the portal, the build, the way there and back)
 - Basketball: sports/ballRules.js and sports/ball.js (any ball), sports/athleteRules.js (how a rival moves and thinks), sports/basketballRules.js (the den, the boards, the rules), sports/basketball.js (the game); BP/entities/ball.json and athlete.json, BP/blocks/hoop.json, BP/items/basketball.json
 - Dodgeball: sports/dodgeballRules.js, sports/dodgeball.js, sports/kit.js; BP/items/dodgeball.json
 - Kickball: sports/kickballRules.js (the yard, the board, the kick, the fielders' thinking), sports/kickball.js (the game)
+- Capture the flag: sports/flagRules.js (the valley, the ground the band runs by and its way round things, the lunge, the band's and the keeper's thinking, who is tagged), sports/flag.js (the game)
 - packs/BP/dimensions/sports.json, packs/BP/biomes/sports_dream.biome.json, packs/RP/biomes/sports_dream.client_biome.json
 - packs/BP/blocks/sports_portal.json, packs/RP/textures/blocks/zoocraft/sports_portal.png
 - Don L.'s reward `sports_dream` and his line `dream` in data/residents.js; BALANCE.sports

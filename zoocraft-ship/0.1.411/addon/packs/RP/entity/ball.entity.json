@@ -1,0 +1,32 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "zoocraft:ball",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/zoocraft/ball"
+   },
+   "geometry": {
+    "k0": "geometry.zoocraft.ball",
+    "k1": "geometry.zoocraft.ball_1",
+    "k2": "geometry.zoocraft.ball_2",
+    "k3": "geometry.zoocraft.ball_3",
+    "k4": "geometry.zoocraft.ball_4"
+   },
+   "animations": {
+    "spin": "animation.zoocraft.ball.spin"
+   },
+   "scripts": {
+    "animate": [
+     "spin"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.zoocraft.ball"
+   ]
+  }
+ }
+}
