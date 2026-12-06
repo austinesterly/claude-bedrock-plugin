@@ -1,0 +1,243 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.zoocraft.athlete.move": {
+   "initial_state": "stand",
+   "states": {
+    "stand": {
+     "animations": [
+      "stand"
+     ],
+     "blend_transition": 0.12,
+     "transitions": [
+      {
+       "run": "q.property('zoocraft:pose') == 1"
+      },
+      {
+       "drive": "q.property('zoocraft:pose') == 2"
+      },
+      {
+       "aim": "q.property('zoocraft:pose') == 3"
+      },
+      {
+       "guard": "q.property('zoocraft:pose') == 4"
+      },
+      {
+       "reach": "q.property('zoocraft:pose') == 5"
+      },
+      {
+       "hold": "q.property('zoocraft:pose') == 6"
+      },
+      {
+       "cheer": "q.property('zoocraft:pose') == 7"
+      }
+     ]
+    },
+    "run": {
+     "animations": [
+      "run"
+     ],
+     "blend_transition": 0.12,
+     "transitions": [
+      {
+       "stand": "q.property('zoocraft:pose') == 0"
+      },
+      {
+       "drive": "q.property('zoocraft:pose') == 2"
+      },
+      {
+       "aim": "q.property('zoocraft:pose') == 3"
+      },
+      {
+       "guard": "q.property('zoocraft:pose') == 4"
+      },
+      {
+       "reach": "q.property('zoocraft:pose') == 5"
+      },
+      {
+       "hold": "q.property('zoocraft:pose') == 6"
+      },
+      {
+       "cheer": "q.property('zoocraft:pose') == 7"
+      }
+     ]
+    },
+    "drive": {
+     "animations": [
+      "run",
+      "dribble"
+     ],
+     "blend_transition": 0.12,
+     "transitions": [
+      {
+       "stand": "q.property('zoocraft:pose') == 0"
+      },
+      {
+       "run": "q.property('zoocraft:pose') == 1"
+      },
+      {
+       "aim": "q.property('zoocraft:pose') == 3"
+      },
+      {
+       "guard": "q.property('zoocraft:pose') == 4"
+      },
+      {
+       "reach": "q.property('zoocraft:pose') == 5"
+      },
+      {
+       "hold": "q.property('zoocraft:pose') == 6"
+      },
+      {
+       "cheer": "q.property('zoocraft:pose') == 7"
+      }
+     ]
+    },
+    "aim": {
+     "animations": [
+      "aim"
+     ],
+     "blend_transition": 0.12,
+     "transitions": [
+      {
+       "stand": "q.property('zoocraft:pose') == 0"
+      },
+      {
+       "run": "q.property('zoocraft:pose') == 1"
+      },
+      {
+       "drive": "q.property('zoocraft:pose') == 2"
+      },
+      {
+       "guard": "q.property('zoocraft:pose') == 4"
+      },
+      {
+       "reach": "q.property('zoocraft:pose') == 5"
+      },
+      {
+       "hold": "q.property('zoocraft:pose') == 6"
+      },
+      {
+       "cheer": "q.property('zoocraft:pose') == 7"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "blend_transition": 0.12,
+     "transitions": [
+      {
+       "stand": "q.property('zoocraft:pose') == 0"
+      },
+      {
+       "run": "q.property('zoocraft:pose') == 1"
+      },
+      {
+       "drive": "q.property('zoocraft:pose') == 2"
+      },
+      {
+       "aim": "q.property('zoocraft:pose') == 3"
+      },
+      {
+       "reach": "q.property('zoocraft:pose') == 5"
+      },
+      {
+       "hold": "q.property('zoocraft:pose') == 6"
+      },
+      {
+       "cheer": "q.property('zoocraft:pose') == 7"
+      }
+     ]
+    },
+    "reach": {
+     "animations": [
+      "reach"
+     ],
+     "blend_transition": 0.12,
+     "transitions": [
+      {
+       "stand": "q.property('zoocraft:pose') == 0"
+      },
+      {
+       "run": "q.property('zoocraft:pose') == 1"
+      },
+      {
+       "drive": "q.property('zoocraft:pose') == 2"
+      },
+      {
+       "aim": "q.property('zoocraft:pose') == 3"
+      },
+      {
+       "guard": "q.property('zoocraft:pose') == 4"
+      },
+      {
+       "hold": "q.property('zoocraft:pose') == 6"
+      },
+      {
+       "cheer": "q.property('zoocraft:pose') == 7"
+      }
+     ]
+    },
+    "hold": {
+     "animations": [
+      "dribble"
+     ],
+     "blend_transition": 0.12,
+     "transitions": [
+      {
+       "stand": "q.property('zoocraft:pose') == 0"
+      },
+      {
+       "run": "q.property('zoocraft:pose') == 1"
+      },
+      {
+       "drive": "q.property('zoocraft:pose') == 2"
+      },
+      {
+       "aim": "q.property('zoocraft:pose') == 3"
+      },
+      {
+       "guard": "q.property('zoocraft:pose') == 4"
+      },
+      {
+       "reach": "q.property('zoocraft:pose') == 5"
+      },
+      {
+       "cheer": "q.property('zoocraft:pose') == 7"
+      }
+     ]
+    },
+    "cheer": {
+     "animations": [
+      "cheer"
+     ],
+     "blend_transition": 0.12,
+     "transitions": [
+      {
+       "stand": "q.property('zoocraft:pose') == 0"
+      },
+      {
+       "run": "q.property('zoocraft:pose') == 1"
+      },
+      {
+       "drive": "q.property('zoocraft:pose') == 2"
+      },
+      {
+       "aim": "q.property('zoocraft:pose') == 3"
+      },
+      {
+       "guard": "q.property('zoocraft:pose') == 4"
+      },
+      {
+       "reach": "q.property('zoocraft:pose') == 5"
+      },
+      {
+       "hold": "q.property('zoocraft:pose') == 6"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

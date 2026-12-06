@@ -1,0 +1,80 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "zoocraft:hoop",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "zoocraft:face": [
+          "east",
+          "west"
+        ],
+        "zoocraft:swish": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.zoocraft.hoop",
+        "bone_visibility": {
+          "net": "q.block_state('zoocraft:swish') == false",
+          "swish": "q.block_state('zoocraft:swish') == true"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "zoocraft_hoop",
+          "render_method": "alpha_test",
+          "ambient_occlusion": 0.0,
+          "face_dimming": false
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          12,
+          -8
+        ],
+        "size": [
+          16,
+          4,
+          16
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:movable": {
+        "movement_type": "immovable"
+      },
+      "minecraft:map_color": "#e8601c",
+      "minecraft:loot": "loot_tables/empty.json",
+      "minecraft:transformation": {
+        "rotation": [
+          0,
+          90,
+          0
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('zoocraft:face') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -30,7 +30,7 @@ Each game gets its own hall at the end of its tunnel, built to look like nowhere
 
 Ideas for the halls, open to change:
 
-- Basketball: the Lions' Den, a hardwood court with stands, Don L.'s team colours.
+- Basketball: the Lions' Den, a hardwood court with stands, Don L.'s team colours. BUILT in 0.1.408 (below).
 - Hockey: a frozen lake in an ice cave.
 - Volleyball: a beach cove at sunset.
 - Dodgeball: Don L.'s "Lava Dodgeball", a glass floor over lava.
@@ -41,9 +41,41 @@ Ideas for the halls, open to change:
 
 "etc.": there is room to add more games later.
 
+## Basketball: the Lions' Den (0.1.408, Claude's design)
+
+Austin, 6 Dec: "Take your time, I want these sports to be clean, smooth, and the spaces you play to be unique and cool".
+
+The place. The orange tunnel opens into an arena 47 by 33 blocks, open to the sky. A stripped birch court, 29 by 15, with quartz lines, orange keys, an orange centre spot and a three point line seven blocks from each ring. A low spruce and orange wall rings the court with one gap, facing the tunnel. Four rows of orange and gold seats climb to a stripped oak wall with froglights in it. A lion's face, 15 by 11, is on the far wall. Each end wall carries a scoreboard of lamps, 31 by 5. Each hoop is a blackstone post and arm, a white glass backboard, and a ring block with a net. A lectern by the gap is the scorer's table.
+
+Nothing leaves the court: over the low wall is an unseen wall, with an unseen roof ten blocks up, and unseen lamps light the floor evenly.
+
+The ball. One entity the script moves every tick: it falls, bounces lower each time off the floor, comes off walls, rolls and stops. The ring is a real ring: the ball must drop through it from above, and it bounces off the bar. A ball thrown up through the net from below comes back down and does not count.
+
+Playing.
+- Walk onto the ball to pick it up: it goes in your hand as an item locked to you. Use it to throw it.
+- Looking at a hoop (within 22 degrees), the throw is a shot. The arc is worked out for you; how true it is depends on what you did:
+  - a set shot from the floor is fair: nearly sure close in, about two in three from the three point line;
+  - a jump shot let go at the very top of the jump is perfect (a chime plays), and drops from almost anywhere;
+  - letting go early or late in the jump, running, a defender in your face, and distance past the three point line all scatter it.
+- Jump right under the ring and use the ball for a dunk.
+- With nobody at the scorer's table the den is a free shoot-around on both hoops.
+
+The game. The lectern opens a menu: how to play, and a game of one on one, full court, two minutes. You shoot east, the rival west; three points from past the line, two inside, two for a dunk. The ball is yours first; after a basket it goes to the one scored on. Level at the buzzer: next basket wins. A shot in the air at the buzzer still counts. Walking off the court ends the game.
+- The rival runs loose balls down, dribbles to a spot in its range (round you if you stand in the way), sets and shoots. A ball it picks up under the ring it takes out before shooting.
+- It guards between you and your ring, sags off when you are far, and crowds you when you stand still; stand still next to it long enough and it knocks the ball loose (a quickening tick warns you). Ten seconds with the ball and it is given to the other one.
+- Hit the rival to reach for its ball: sometimes it comes loose; a miss leaves you slowed for a moment.
+- Blocks: a defender in the shooter's face and off the floor may get a hand to the shot, more surely the higher they are. The rival answers your jump a moment late, so a release at the first instant of the top beats it. You can block its shots the same way.
+- Three rivals, each opened by beating the one before: the Rookie (slow, shoots from close, loses the ball easily), the Pro, the All-Star (nearly as fast as you, shoots from deep, answers most jumps).
+- Winning puts a block of the trophy's metal on the Basketball plinth in the clubhouse: waxed copper, iron, gold. The best one stays.
+
+Measured on Mojang's server (1.26.66), no errors in the log: the arena builds and matches its plan block for block (6,533 blocks); updating a world that has the 0.1.407 clubhouse takes the bars and the far wall away; whole games on all three tiers start, score, reach the buzzer, go to next-basket-wins when level, end, and place the trophy; set shots from 3 blocks went in 10 of 10, from the three point line 7 of 10, perfect jump shots from 9 blocks 8 of 8, from 16 blocks 0 of 6.
+
+Not seen by anyone yet (the test server shows no picture and plays no sound): the hoop's ring and net, the rival's poses and dribble, the ball's spin, the ball in a hand, every sound. The test plan lists them.
+
 ## Files
 
 - packs/BP/scripts/sports/hubRules.js (the plan), sports/hub.js (the portal, the build, the way there and back)
+- Basketball: sports/ballRules.js and sports/ball.js (any ball), sports/athleteRules.js (how a rival moves and thinks), sports/basketballRules.js (the den, the boards, the rules), sports/basketball.js (the game); BP/entities/ball.json and athlete.json, BP/blocks/hoop.json, BP/items/basketball.json
 - packs/BP/dimensions/sports.json, packs/BP/biomes/sports_dream.biome.json, packs/RP/biomes/sports_dream.client_biome.json
 - packs/BP/blocks/sports_portal.json, packs/RP/textures/blocks/zoocraft/sports_portal.png
 - Don L.'s reward `sports_dream` and his line `dream` in data/residents.js; BALANCE.sports
