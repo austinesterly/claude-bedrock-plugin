@@ -1,0 +1,17 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.zoocraft.ball.spin": {
+   "loop": true,
+   "bones": {
+    "ball": {
+     "rotation": [
+      "query.property('zoocraft:kind') == 8 ? 0 : -query.life_time * 360 * query.property('zoocraft:spin')",
+      0,
+      "query.life_time * (query.property('zoocraft:kind') == 8 ? 300 : 97) * query.property('zoocraft:spin')"
+     ]
+    }
+   }
+  }
+ }
+}

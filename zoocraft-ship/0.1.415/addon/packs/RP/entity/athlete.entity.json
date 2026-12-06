@@ -1,0 +1,63 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "zoocraft:athlete",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/zoocraft/athlete_0"
+   },
+   "geometry": {
+    "t0": "geometry.zoocraft.athlete",
+    "t1": "geometry.zoocraft.athlete_1",
+    "t2": "geometry.zoocraft.athlete_2",
+    "t3": "geometry.zoocraft.athlete_3",
+    "t4": "geometry.zoocraft.athlete_4",
+    "t5": "geometry.zoocraft.athlete_5",
+    "t6": "geometry.zoocraft.athlete_6",
+    "t7": "geometry.zoocraft.athlete_7",
+    "t8": "geometry.zoocraft.athlete_8",
+    "t9": "geometry.zoocraft.athlete_9",
+    "t10": "geometry.zoocraft.athlete_10",
+    "t11": "geometry.zoocraft.athlete_11",
+    "t12": "geometry.zoocraft.athlete_12",
+    "t13": "geometry.zoocraft.athlete_13",
+    "t14": "geometry.zoocraft.athlete_14",
+    "t15": "geometry.zoocraft.athlete_15",
+    "t16": "geometry.zoocraft.athlete_16",
+    "t17": "geometry.zoocraft.athlete_17"
+   },
+   "animations": {
+    "move": "controller.animation.zoocraft.athlete.move",
+    "stand": "animation.zoocraft.athlete.stand",
+    "run": "animation.zoocraft.athlete.run",
+    "dribble": "animation.zoocraft.athlete.dribble",
+    "aim": "animation.zoocraft.athlete.aim",
+    "guard": "animation.zoocraft.athlete.guard",
+    "reach": "animation.zoocraft.athlete.reach",
+    "cheer": "animation.zoocraft.athlete.cheer",
+    "look": "animation.zoocraft.athlete.look",
+    "carry": "animation.zoocraft.athlete.carry",
+    "cock": "animation.zoocraft.athlete.cock",
+    "ready": "animation.zoocraft.athlete.ready",
+    "dig": "animation.zoocraft.athlete.dig",
+    "legback": "animation.zoocraft.athlete.legback",
+    "crouch": "animation.zoocraft.athlete.crouch",
+    "skate": "animation.zoocraft.athlete.skate",
+    "glide": "animation.zoocraft.athlete.glide",
+    "slap": "animation.zoocraft.athlete.slap"
+   },
+   "scripts": {
+    "animate": [
+     "move",
+     "look"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.zoocraft.athlete"
+   ]
+  }
+ }
+}

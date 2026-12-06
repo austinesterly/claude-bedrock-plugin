@@ -35,7 +35,7 @@ Ideas for the halls, open to change:
 - Volleyball: a beach cove at sunset. BUILT in 0.1.412 (below).
 - Dodgeball: Don L.'s "Lava Dodgeball", a glass floor over lava. BUILT in 0.1.409 (below).
 - Soccer: a green stadium with stands. BUILT in 0.1.413 (below).
-- Football: a gridiron under lights.
+- Football: a gridiron under lights. BUILT in 0.1.415 (below).
 - Capture the Flag: two forts across a wooded valley. BUILT in 0.1.411 (below).
 - Kickball: a schoolyard sandlot. BUILT in 0.1.410 (below).
 
@@ -228,6 +228,32 @@ Found and fixed on the way: a skater checked off the puck could touch it again t
 
 Cost: two new files in the pack, the stick and its picture. The puck is one more kind of the one ball. The two kits are painted on the athletes' sheet (fourteen of sixteen places used); the goalies wear their skaters' kits with pads, a mask, a glove and a blocker that only they show. Three more poses: the skating stride, the glide and the shot.
 
+## Football: the Lantern Bowl (0.1.415, Claude's design)
+
+The place. The brown tunnel (south-east) comes out at the corner of a brick stadium open to the sky, its wall capped in white. The field lies along it: a gridiron forty blocks from goal line to goal line (a block is two and a half yards) and twenty-one wide, in stripes of two greens, a white line every five yards and the yard numbers painted along both sidelines. The end zone by the way in is gold, the far one red, each with yellow goalposts on its end line. Stepped stands in slanting bands of the two sides' colours run down both sidelines, with benches on the apron in front of them. A light tower stands at each corner with a bank of lamps turned to the field, and a scoreboard hangs on the wall behind each end zone. A lectern by the way in is the scorer's table.
+
+The game. Four against four: you and three partners in black and gold against four in white and crimson. Each side has the ball three times. A drive starts on its own 20 with four downs to reach midfield, then four more to reach the goal line. A touchdown is 7 and there are no kicks. Level after three drives each: one more each; still level, a draw. The game ends early once a side cannot be caught.
+- The ball lies on a blue line drawn across the turf; a yellow line shows how far there is to go. Both move with every down and are put back to turf when the game ends.
+- With the ball you are the quarterback. Your centre crouches over the ball, and it is snapped to you a moment after you stand behind them: nothing starts until you are set. Stay unset for 25 seconds and the down is lost.
+- At each whistle chat says the down, the distance and the route each of your two receivers will run (go, slant, post, out, corner, curl, hitch, cross).
+- The ball is an item in your hand. Look at a receiver, or at where they are going, and use it: the pass is led to where they will be. Looking at nobody, it goes where you look.
+- After the snap come two clicks and a tone. Until the tone nobody may rush, and their quarterback cannot be touched. After it the rusher works past the centre.
+- You are brought down only by a dive, and a dive shows first (below). Past the blue line you may run but not pass.
+- Without the ball you are the safety, the last one back. Cross the blue line before the tone and it is offside: five yards and the down again. You bring down whoever has the ball by running into them. A pass that reaches you is yours if you are looking at it, and only knocked down if you are not.
+- With no game on, a ball lies at midfield to pick up and throw about.
+
+The dive. As in the Vale, the Emerald and Frostfall, nothing happens to you because a body brushed past. A defender who wants you crouches for about half a second (longer for the Rookies), then dives straight down the line it chose and lies a moment afterwards. Step out of the line and it misses. Athletes tackle each other by getting a hand on the runner, and a good runner sometimes breaks that tackle.
+
+The sides: the Rookies, the Pros, the All-Stars. Each covers tighter, breaks on a pass sooner, rushes harder, dives with a shorter warning, catches more and throws truer. None outruns a sprinting player. Your partners sit between the Rookies and the Pros. Each side beaten opens the next and puts a trophy block on the Football plinth in the clubhouse: waxed copper, iron, gold.
+
+On the test server (1.26.66, a scripted player that takes the snap, reads its receivers, throws to the open one, steps out of dives it sees and plays safety, at three levels of care): the bowl built exactly as planned (6,689 blocks, none wrong, none extra), built again cleanly over an older plan with junk in it, and stood unchanged after hours' worth of the world's random ticks run at speed. With no game on, the ball at midfield was picked up and thrown and came back, and was gone from the hand on leaving. Rookies: beaten 14 to 0 in two and a half minutes. Pros: one lost 0 to 7, two won (14 to 0 and 14 to 7), three and a half to six and a half minutes each. All-Stars: one won 7 to 0, one lost 7 to 14 in the extra drive. The player intercepted six passes across those games and was sacked seven times. Also played out: never coming onto the field (called off after 45 seconds), leaving in the middle of a play, a sack by a dive on a player who stood still, too long getting set, offside, a level score going to an extra drive and then a draw. No script errors in any run; the lines were put back to turf and the boards went dark every time. Offline, 80 games a cell with the same rules: the Rookies lose 92 to 99 percent, the Pros 45 percent to a careless player and 90 to a careful one, the All-Stars 8 percent and about half.
+
+Why it is built this way. Football is the one game here made of separate plays, so the hall and the rules are built round the pause: the lines on the turf, the routes told in chat and the snap that waits for you make each play a small plan you carry out, which is what makes it football and not a chase. Four a side keeps every athlete readable: one centre, two receivers, one rusher, two in coverage, one safety. The count after the snap gives a quarterback time to look without making the pocket safe for ever. Kicks are left out because a kick with nobody able to block it is only a wait. The stadium is the plain brick bowl under towers because after a den, a pit, a yard, a valley, a beach, a turf ground and an ice cave, a night game under lights was the place still missing.
+
+Found and fixed on the way: the test server refused the block name "minecraft:bricks" (it is brick_block), so the first bowl had no walls; weaker coverage at first knocked down more passes, not fewer, because trailing defenders stood in the throwing lane (each side now has its own reach for the ball); a quarterback's throw now takes a visible wind-up; a play that ended a hair short of midfield read "0 yards to midfield"; and a loss said in chat could be more than the ball was really moved back.
+
+Cost: two new files in the pack, the ball you hold and its picture. The football is one more kind of the one ball (a pointed shape that spins about its length). The two kits fill the last two places of the athletes' sheet: all sixteen are used now.
+
 ## Files
 
 - packs/BP/scripts/sports/hubRules.js (the plan), sports/hub.js (the portal, the build, the way there and back)
@@ -238,6 +264,7 @@ Cost: two new files in the pack, the stick and its picture. The puck is one more
 - Volleyball: sports/volleyRules.js (the cove, the boards, the ball's way, what a touch does, who may touch, the athletes' thinking and the tell), sports/volley.js (the game)
 - Soccer: sports/soccerRules.js (the stadium, the boards, the ball on the turf, the dribble, the kick, who takes the ball, the tackle, the athletes' and keepers' thinking), sports/soccer.js (the game)
 - Hockey: sports/hockeyRules.js (the cave, the boards, the puck on the ice, the stick, the shot, who takes the puck, the check, the face-off, the skaters' and goalies' thinking), sports/hockey.js (the game); BP/items/hockey_stick.json
+- Football: sports/footballRules.js (the bowl, the boards, the lines, the lineup, the routes, the throw, the catch, the count of a game, the tackle, everybody's thinking), sports/football.js (the game); BP/items/football.json
 - packs/BP/dimensions/sports.json, packs/BP/biomes/sports_dream.biome.json, packs/RP/biomes/sports_dream.client_biome.json
 - packs/BP/blocks/sports_portal.json, packs/RP/textures/blocks/zoocraft/sports_portal.png
 - Don L.'s reward `sports_dream` and his line `dream` in data/residents.js; BALANCE.sports
