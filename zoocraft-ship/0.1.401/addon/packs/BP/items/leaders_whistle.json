@@ -1,0 +1,25 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "zoocraft:leaders_whistle",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "zoocraft:leaders_whistle"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.zoocraft:leaders_whistle.name"
+      },
+      "minecraft:max_stack_size": {
+        "value": 1
+      },
+      "zoocraft:leaders_whistle": {}
+    }
+  }
+}
