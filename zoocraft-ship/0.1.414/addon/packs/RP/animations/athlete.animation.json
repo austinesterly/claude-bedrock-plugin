@@ -1,0 +1,658 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.zoocraft.athlete.stand": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      0,
+      0,
+      "2 + math.sin(q.life_time * 90) * 2"
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      0,
+      0,
+      "-2 - math.sin(q.life_time * 90) * 2"
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.run": {
+   "loop": true,
+   "bones": {
+    "rightLeg": {
+     "rotation": [
+      "math.sin(q.life_time * 760) * 50",
+      0,
+      0
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      "-math.sin(q.life_time * 760) * 50",
+      0,
+      0
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      "math.sin(q.life_time * 760) * 42",
+      0,
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      "-math.sin(q.life_time * 760) * 42",
+      0,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      6,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.dribble": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      "-38 + math.abs(math.sin(q.life_time * 520)) * 16",
+      0,
+      0
+     ]
+    },
+    "ball": {
+     "position": [
+      0,
+      "-7.5 + math.abs(math.sin(q.life_time * 520)) * 7.5",
+      0
+     ],
+     "rotation": [
+      "q.life_time * 400",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.aim": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      -168,
+      0,
+      -8
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -168,
+      0,
+      8
+     ]
+    },
+    "ball": {
+     "position": [
+      7,
+      24.5,
+      4
+     ]
+    },
+    "head": {
+     "rotation": [
+      -12,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.guard": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      -20,
+      0,
+      "74 + math.sin(q.life_time * 300) * 8"
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -20,
+      0,
+      "-74 - math.sin(q.life_time * 300) * 8"
+     ]
+    },
+    "rightLeg": {
+     "rotation": [
+      0,
+      0,
+      10
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      0,
+      0,
+      -10
+     ]
+    },
+    "body": {
+     "rotation": [
+      8,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.reach": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      -176,
+      0,
+      6
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -176,
+      0,
+      -6
+     ]
+    },
+    "ball": {
+     "position": [
+      7,
+      24.5,
+      4
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.cheer": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      "-160 + math.sin(q.life_time * 700) * 14",
+      0,
+      20
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      "-160 - math.sin(q.life_time * 700) * 14",
+      0,
+      -20
+     ]
+    },
+    "waist": {
+     "position": [
+      0,
+      "math.abs(math.sin(q.life_time * 350)) * 1.5",
+      0
+     ]
+    },
+    "stick": {
+     "rotation": [
+      -110,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      12,
+      0
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.carry": {
+   "loop": true,
+   "bones": {
+    "rightLeg": {
+     "rotation": [
+      "math.sin(q.life_time * 760) * 50",
+      0,
+      0
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      "-math.sin(q.life_time * 760) * 50",
+      0,
+      0
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      "math.sin(q.life_time * 760) * 42",
+      0,
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      -32,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      6,
+      0,
+      0
+     ]
+    },
+    "ball": {
+     "position": [
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.ready": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      -32,
+      0,
+      0
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      0,
+      0,
+      "-2 - math.sin(q.life_time * 90) * 2"
+     ]
+    },
+    "ball": {
+     "position": [
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.cock": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      -205,
+      0,
+      0
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -78,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "ball": {
+     "position": [
+      1,
+      20,
+      9
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.dig": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      -58,
+      0,
+      -14
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -58,
+      0,
+      14
+     ]
+    },
+    "body": {
+     "rotation": [
+      14,
+      0,
+      0
+     ]
+    },
+    "rightLeg": {
+     "rotation": [
+      -18,
+      0,
+      6
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      -18,
+      0,
+      -6
+     ]
+    },
+    "waist": {
+     "position": [
+      0,
+      -1.2,
+      0
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.legback": {
+   "loop": true,
+   "bones": {
+    "rightLeg": {
+     "rotation": [
+      58,
+      0,
+      0
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      -10,
+      0,
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      -36,
+      0,
+      30
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      30,
+      0,
+      -34
+     ]
+    },
+    "body": {
+     "rotation": [
+      -8,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.crouch": {
+   "loop": true,
+   "bones": {
+    "body": {
+     "rotation": [
+      26,
+      0,
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      -30,
+      0,
+      34
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -30,
+      0,
+      -34
+     ]
+    },
+    "rightLeg": {
+     "rotation": [
+      -30,
+      0,
+      8
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      -30,
+      0,
+      -8
+     ]
+    },
+    "waist": {
+     "position": [
+      0,
+      -1.6,
+      "math.sin(q.life_time * 900) * 0.4"
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.skate": {
+   "loop": true,
+   "bones": {
+    "rightLeg": {
+     "rotation": [
+      "math.sin(q.life_time * 400) * 24",
+      0,
+      "4 + math.max(math.sin(q.life_time * 400), 0) * 12"
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      "-math.sin(q.life_time * 400) * 24",
+      0,
+      "-4 - math.max(-math.sin(q.life_time * 400), 0) * 12"
+     ]
+    },
+    "body": {
+     "rotation": [
+      22,
+      0,
+      "math.sin(q.life_time * 400) * 4"
+     ]
+    },
+    "head": {
+     "rotation": [
+      -18,
+      0,
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      -50,
+      0,
+      -6
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -56,
+      0,
+      26
+     ]
+    },
+    "waist": {
+     "position": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "stick": {
+     "rotation": [
+      0,
+      "math.sin(q.life_time * 400) * 6",
+      0
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.glide": {
+   "loop": true,
+   "bones": {
+    "rightLeg": {
+     "rotation": [
+      -6,
+      0,
+      6
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      -6,
+      0,
+      -6
+     ]
+    },
+    "body": {
+     "rotation": [
+      10,
+      0,
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      -8,
+      0,
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      -44,
+      0,
+      -6
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -50,
+      0,
+      26
+     ]
+    },
+    "waist": {
+     "position": [
+      0,
+      "-0.4 + math.sin(q.life_time * 120) * 0.2",
+      0
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.slap": {
+   "loop": true,
+   "bones": {
+    "rightLeg": {
+     "rotation": [
+      14,
+      0,
+      8
+     ]
+    },
+    "leftLeg": {
+     "rotation": [
+      -16,
+      0,
+      -8
+     ]
+    },
+    "body": {
+     "rotation": [
+      14,
+      -24,
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      -10,
+      24,
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      58,
+      0,
+      24
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -30,
+      0,
+      34
+     ]
+    },
+    "waist": {
+     "position": [
+      0,
+      -0.8,
+      0
+     ]
+    },
+    "stick": {
+     "rotation": [
+      155,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  "animation.zoocraft.athlete.look": {
+   "loop": true,
+   "bones": {
+    "head": {
+     "rotation": [
+      "math.clamp(q.target_x_rotation, -30, 30)",
+      "math.clamp(q.target_y_rotation, -40, 40)",
+      0
+     ]
+    }
+   }
+  }
+ }
+}
