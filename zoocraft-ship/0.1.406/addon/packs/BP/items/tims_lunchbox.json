@@ -1,0 +1,25 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "zoocraft:tims_lunchbox",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "zoocraft:tims_lunchbox"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.zoocraft:tims_lunchbox.name"
+      },
+      "minecraft:max_stack_size": {
+        "value": 1
+      },
+      "zoocraft:trinket": {}
+    }
+  }
+}
