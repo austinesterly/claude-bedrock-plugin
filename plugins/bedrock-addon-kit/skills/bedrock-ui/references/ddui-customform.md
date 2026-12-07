@@ -101,7 +101,7 @@ There is no `UserClosed` value here (that name belongs to classic `FormCancelati
 | `tooltip` on `DropdownOptions`, `SliderOptions`, `TextFieldOptions`, `TextOptions`, `ToggleOptions` | **stable 2.3.0** | Hover tooltips on controls (buttons already have `tooltip` in 2.2.0) |
 | `MessageBox.button1WithOptions(label, options?: MessageBoxButtonOptions)`, `button2WithOptions` | **stable 2.3.0** | `MessageBoxButtonOptions` = `{ tooltip?, imageDetails? }` |
 | `CustomForm.multiButtonRow(buttons: ButtonData[], options?: MultiButtonRowOptions)` (max 3), `ButtonData` = `{ label, onClick, options? }`, `MultiButtonRowOptions` = `{ visible? }` | rc 2.4.0 (game 26.70) | Row of buttons |
-| `CustomForm` constructor `options?: CustomFormOptions` (`topCloseButtonVisible`) | beta 2.5.0 | Hide the top close button |
+| `CustomForm` constructor `options?: CustomFormOptions` (`topCloseButtonVisibility`) | beta in 26.70; released in rc 2.5.0 (Preview 27.0.20), where the beta name `topCloseButtonVisible` became `topCloseButtonVisibility` | Hide the top close button |
 | `MessageBox` constructor `options?: MessageBoxOptions` (`showHorizontalButtons`), `button3WithOptions` | rc 2.4.0 (game 26.70) | Three-button, horizontal message boxes |
 | `body(body, options?: MessageBoxBodyOptions)` | beta 2.5.0 | |
 | `SliderOptions.fixedFormatDigits` | beta 2.5.0 | |

@@ -1,10 +1,10 @@
 # Upcoming and beta Script APIs (generated)
 
-Generated on **2026-11-30** from the official `index.d.ts` typings on npm. Labels: **[next stable]** is in the `rc` build (ships in the next game release, works without experiments once it does); **[beta]** needs the Beta APIs experiment and a `-beta` module version in the manifest; **[beta module]** has no stable release at all. Search for `Type.member`.
+Generated on **2026-12-07** from the official `index.d.ts` typings on npm. Labels: **[next stable]** is in the `rc` build (ships in the next game release, works without experiments once it does); **[beta]** needs the Beta APIs experiment and a `-beta` module version in the manifest; **[beta module]** has no stable release at all. Search for `Type.member`.
 
 ## @minecraft/server
 
-Stable 2.11.0, rc 2.12.0-rc.1.26.70-preview.26, beta 2.13.0-beta.1.26.70-preview.26. 114 names coming in the next stable, 252 beta-only.
+Stable 2.11.0, rc 2.13.0-rc.1.27.0-preview.20, beta 2.14.0-beta.1.27.0-preview.20. 157 names coming in the next stable, 276 beta-only.
 
 ### Block [next stable]
 
@@ -29,6 +29,7 @@ Represents a block in a dimension.
 
 The types of block components that are accessible via function Block.getComponent.
 
+- `EntityStorage = 'minecraft:entity_storage'`
 - `RecipeCrafting = 'minecraft:recipe_crafting'`
 - `RecipeProcessing = 'minecraft:recipe_processing'`
 - `VibrationProperties = 'minecraft:vibration_properties'`
@@ -39,6 +40,22 @@ Contains a set of events that will be raised for a block.
 
 - `onNamedTick?: (arg0: BlockComponentNamedTickEvent, arg1: CustomComponentParameters) => void`
 - `onNeighborChanged?: (arg0: BlockComponentNeighborChangedAfterEvent, arg1: CustomComponentParameters) => void`
+
+### BlockEntityStorageComponent [next stable] (new type)
+
+- `static readonly componentId = 'minecraft:entity_storage'`
+- `getEntities(): BlockEntityStorageInfo[]` Returns information about the entities stored in this block's entity storage.
+- `release(entityId: string): Entity` Releases a stored entity from this block's entity storage and spawns it back into the world, at the same location it was when stored.
+- `remove(entityId: string): void` Permanently removes a stored entity from the current content pack's storage without releasing it into the world.
+- `size(): number` Returns the number of entities stored in this block's entity storage by the current content pack.
+- `store(entity: Entity): string` Serializes and stores an entity in this block's entity storage.
+- `totalSize(): number` Returns the total number of entities stored in this block's entity storage across all content packs.
+- `transfer(entityId: string, targetBlock: Block): void` Moves a stored entity from this block's entity storage to the target block's entity storage without releasing it into the world.
+
+### BlockEntityStorageInfo [next stable] (new type)
+
+- `readonly definitionId: string` The entity's definition ID, such as `minecraft:pig`.
+- `readonly uniqueId: string` The unique ID of the stored entity.
 
 ### BlockRecipeCraftingComponent [next stable] (new type)
 
@@ -76,6 +93,19 @@ A class that represents a particular dimension (e.g., The End) within a world.
 
 - `readonly poiManager: PoiManager`
 
+### Entity [next stable]
+
+Represents the state of an entity (a mob, the player, or other moving objects like minecarts) in the world.
+
+- `getItemInHandSlot(handSlot: HandSlot): ItemStack | undefined`
+- `isHoldingItem(predicate: (arg0: ItemStack) => boolean): boolean`
+- `setItemInHandSlot(handSlot: HandSlot, itemStack?: ItemStack): void`
+
+### HandSlot [next stable] (new type)
+
+- `Mainhand = 'Mainhand'` The mainhand slot.
+- `Offhand = 'Offhand'` The offhand slot.
+
 ### InputMode [next stable]
 
 Describes the type of input of a device.
@@ -85,6 +115,23 @@ Describes the type of input of a device.
 ### InvalidRecipeError [next stable] (new type)
 
 - `readonly recipeId: string` The identifier of the invalid recipe.
+
+### ItemBlockEntityStorageComponent [next stable] (new type)
+
+- `static readonly componentId = 'minecraft:block_entity_storage'`
+- `getEntities(): BlockEntityStorageInfo[]` Inspects the serialized entities in the calling pack's manifest UUID bucket without loading or spawning them.
+- `release(entityId: string, location: DimensionLocation): Entity` Releases a stored mob at the supplied dimension and world position.
+- `remove(entityId: string): void` Permanently removes a stored entity from the calling pack's bucket without releasing it into the world.
+- `size(): number` Returns the number of serialized entities in the calling pack's manifest UUID bucket.
+- `store(entity: Entity): string` Serializes and despawns a non-player mob into the calling pack's item storage.
+- `totalSize(): number` Returns the total number of entities stored on this item stack across all content packs.
+- `transfer(entityId: string, targetBlock: Block): void` Moves serialized ownership from the calling pack's item bucket into the same bucket of a block's entity-storage without loading or spawning the entity.
+
+### ItemComponentTypes [next stable]
+
+The types of item components that are accessible via function ItemStack.getComponent.
+
+- `BlockEntityStorage = 'minecraft:block_entity_storage'`
 
 ### NeighborChange [next stable] (new type)
 
@@ -128,6 +175,19 @@ Describes the type of input of a device.
 
 - `subscribe(callback: (arg0: PlayerCursorItemReleaseAfterEvent) => void): (arg0: PlayerCursorItemReleaseAfterEvent) => void` Adds a callback that is called when a player releases an item from their cursor to a container.
 - `unsubscribe(callback: (arg0: PlayerCursorItemReleaseAfterEvent) => void): void` Removes a previously registered event callback.
+
+### PlayerDimensionChangeAfterEvent [next stable]
+
+Contains information related to changes to a player's dimension having been changed.
+
+- `readonly source: PlayerDimensionChangeSource`
+
+### PlayerDimensionChangeSource [next stable] (new type)
+
+- `PlayerRespawn = 'PlayerRespawn'` The player respawned in another dimension after dying.
+- `Portal = 'Portal'` The player changed dimensions through a portal.
+- `TeleportCommand = 'TeleportCommand'` The player was teleported to another dimension by a command, such as /tp or /execute, or by a script teleport.
+- `Unknown = 'Unknown'` The cause of the dimension change is not known.
 
 ### PoiBlockInstance [next stable] (new type)
 
@@ -177,6 +237,17 @@ Describes the type of input of a device.
 
 - `tags: string[]` Namespaced POI tags that a matching type must contain.
 
+### PortalActivateAfterEvent [next stable] (new type)
+
+- `readonly dimension: Dimension` The dimension in which the portal was activated, not its destination dimension.
+- `readonly location: Vector3` The coordinates of the position where the portal was activated.
+- `readonly player?: Player` The player who directly activated the portal using an item, if known.
+
+### PortalActivateAfterEventSignal [next stable] (new type)
+
+- `subscribe(callback: (arg0: PortalActivateAfterEvent) => void): (arg0: PortalActivateAfterEvent) => void`
+- `unsubscribe(callback: (arg0: PortalActivateAfterEvent) => void): void`
+
 ### PrimitiveShape [next stable]
 
 The base class for a text primitive.
@@ -206,6 +277,7 @@ Contains a set of events that are available across the scope of the World.
 - `readonly playerCraftRecipe: PlayerCraftRecipeAfterEventSignal`
 - `readonly playerCursorItemGrab: PlayerCursorItemGrabAfterEventSignal`
 - `readonly playerCursorItemRelease: PlayerCursorItemReleaseAfterEventSignal`
+- `readonly portalActivate: PortalActivateAfterEventSignal`
 
 ### BannerPattern [beta] (new type)
 
@@ -247,6 +319,19 @@ Represents a block in a dimension.
 - `readonly canClimb: boolean` Returns whether an entity can climb this block when its feet are sharing the same position as the block.
 - `readonly canHoldPositionWhileSneaking: boolean` Returns whether a player on this block can stop descending and hold their position when sneaking.
 - `static readonly componentId = 'minecraft:climbable'`
+- `readonly speedModifier: number`
+
+### BlockComponentPlayerInteractEvent [beta]
+
+Contains information regarding a specific block being interacted with.
+
+- `readonly handSlot: HandSlot`
+
+### BlockComponentPlayerPlaceBeforeEvent [beta]
+
+Contains information regarding an event before a player places a block.
+
+- `readonly handSlot: HandSlot`
 
 ### BlockComponentRedstoneUpdateEvent [beta]
 
@@ -259,24 +344,15 @@ Contains information regarding a specific block redstone update event.
 The types of block components that are accessible via function Block.getComponent.
 
 - `ClimbableProperties = 'minecraft:climbable'`
-- `EntityStorage = 'minecraft:entity_storage'`
+- `Flammable = 'minecraft:flammable'`
 - `ItemFrame = 'minecraft:item_frame'`
 
-### BlockEntityStorageComponent [beta] (new type)
+### BlockEventOptions [beta]
 
-- `static readonly componentId = 'minecraft:entity_storage'`
-- `getEntities(): BlockEntityStorageInfo[]` Returns information about the entities stored in this block's entity storage.
-- `release(entityId: string): Entity` Releases a stored entity from this block's entity storage and spawns it back into the world, at the same location it was when stored.
-- `remove(entityId: string): void` Permanently removes a stored entity from the current content pack's storage without releasing it into the world.
-- `size(): number` Returns the number of entities stored in this block's entity storage by the current content pack.
-- `store(entity: Entity): string` Serializes and stores an entity in this block's entity storage.
-- `totalSize(): number` Returns the total number of entities stored in this block's entity storage across all content packs.
-- `transfer(entityId: string, targetBlock: Block): void` Moves a stored entity from this block's entity storage to the target block's entity storage without releasing it into the world.
+Contains optional parameters for registering a block event.
 
-### BlockEntityStorageInfo [beta] (new type)
-
-- `readonly definitionId: string` The entity's definition ID, such as `minecraft:pig`.
-- `readonly uniqueId: string` The unique ID of the stored entity.
+- `excludeNamespaces?: string[]`
+- `includeNamespaces?: string[]`
 
 ### BlockFilter [beta]
 
@@ -284,6 +360,14 @@ Options to include or exclude blocks based on type, tag, permutation, or namespa
 
 - `excludeNamespaces?: string[]`
 - `includeNamespaces?: string[]`
+
+### BlockFlammableComponent [beta] (new type)
+
+- `readonly catchChanceModifier: number` A modifier affecting the chance that this block will catch flame when next to a fire.
+- `static readonly componentId = 'minecraft:flammable'`
+- `readonly destroyChanceModifier: number` A modifier affecting the chance that this block will be destroyed by flames when on fire.
+- `readonly infiniteBurning: boolean` Whether the block burns forever when on fire.
+- `readonly lavaFlammable: LavaFlammable` Whether the block can be ignited by adjacent lava.
 
 ### BlockItemFrameComponent [beta] (new type)
 
@@ -346,6 +430,28 @@ Contains methods relating to the active camera for the specified player.
 - `subscribe(callback: (arg0: ChatSendBeforeEvent) => void): (arg0: ChatSendBeforeEvent) => void` Adds a callback that will be called before new chat messages are sent.
 - `unsubscribe(callback: (arg0: ChatSendBeforeEvent) => void): void` Removes a callback from being called before new chat messages are sent.
 
+### ChunkLoadAfterEvent [beta] (new type)
+
+- `readonly chunkX: number` The chunk's X coordinate.
+- `readonly chunkZ: number` The chunk's Z coordinate.
+- `readonly dimension: Dimension` The dimension in which the server chunk loaded.
+
+### ChunkLoadAfterEventSignal [beta] (new type)
+
+- `subscribe(callback: (arg0: ChunkLoadAfterEvent) => void): (arg0: ChunkLoadAfterEvent) => void` Adds a callback that is called when a server-generated chunk is loaded and begins ticking.
+- `unsubscribe(callback: (arg0: ChunkLoadAfterEvent) => void): void` Removes a previously registered chunk load callback.
+
+### ChunkUnloadAfterEvent [beta] (new type)
+
+- `readonly chunkX: number` The chunk's X coordinate.
+- `readonly chunkZ: number` The chunk's Z coordinate.
+- `readonly dimension: Dimension` The dimension from which the server chunk was discarded.
+
+### ChunkUnloadAfterEventSignal [beta] (new type)
+
+- `subscribe(callback: (arg0: ChunkUnloadAfterEvent) => void): (arg0: ChunkUnloadAfterEvent) => void` Adds a callback that is called when a server-generated chunk is no longer loaded or stops ticking.
+- `unsubscribe(callback: (arg0: ChunkUnloadAfterEvent) => void): void` Removes a previously registered chunk unload callback.
+
 ### CustomCommandErrorReason [beta]
 
 Reason why custom command registration failed.
@@ -377,6 +483,7 @@ A class that represents a particular dimension (e.g., The End) within a world.
 
 Represents the state of an entity (a mob, the player, or other moving objects like minecarts) in the world.
 
+- `getHitboxes(): AABB[]`
 - `readonly isPassengerOfBlock: boolean`
 - `startPassengerOfBlock(blockPosition: Vector3, offset: Vector3, rotation: number, rotationLimit: number, emote: PassengerOfBlockEmoteType): void`
 - `stopPassengerOfBlock(): void`
@@ -394,6 +501,13 @@ Defines what blocks this entity can breathe in and gives them the ability to suf
 The types of entity components that are accessible via function Entity.getComponent.
 
 - `Npc = 'minecraft:npc'`
+
+### EntityEventOptions [beta]
+
+Contains optional parameters for registering an entity event.
+
+- `excludeNamespaces?: string[]`
+- `includeNamespaces?: string[]`
 
 ### EntityFilter [beta]
 
@@ -433,16 +547,18 @@ Represents the game rules for a world experience.
 
 - `playerWaypoints: PlayerWaypointsMode`
 
-### ItemBlockEntityStorageComponent [beta] (new type)
+### InventoryItemEventOptions [beta]
 
-- `static readonly componentId = 'minecraft:block_entity_storage'`
-- `getEntities(): BlockEntityStorageInfo[]` Inspects the serialized entities in the calling pack's manifest UUID bucket without loading or spawning them.
-- `release(entityId: string, location: DimensionLocation): Entity` Releases a stored mob at the supplied dimension and world position.
-- `remove(entityId: string): void` Permanently removes a stored entity from the calling pack's bucket without releasing it into the world.
-- `size(): number` Returns the number of serialized entities in the calling pack's manifest UUID bucket.
-- `store(entity: Entity): string` Serializes and despawns a non-player mob into the calling pack's item storage.
-- `totalSize(): number` Returns the total number of entities stored on this item stack across all content packs.
-- `transfer(entityId: string, targetBlock: Block): void` Moves serialized ownership from the calling pack's item bucket into the same bucket of a block's entity-storage without loading or spawning the entity.
+Contains additional filtering options for inventory item events.
+
+- `excludeNamespaces?: string[]`
+- `includeNamespaces?: string[]`
+
+### ItemCompleteUseAfterEvent [beta]
+
+Contains information related to a chargeable item completing being charged.
+
+- `readonly handSlot: HandSlot`
 
 ### ItemComponentReleaseUseEvent [beta] (new type)
 
@@ -450,17 +566,30 @@ Represents the game rules for a world experience.
 - `readonly remainingUseDuration: number` The remaining use duration, in ticks, when the item was released.
 - `readonly source: Player` The player who released the item.
 
-### ItemComponentTypes [beta]
+### ItemComponentUseEvent [beta]
 
-The types of item components that are accessible via function ItemStack.getComponent.
+Contains information regarding the use of an item.
 
-- `BlockEntityStorage = 'minecraft:block_entity_storage'`
+- `readonly handSlot: HandSlot`
+
+### ItemComponentUseOnEvent [beta]
+
+Contains information regarding the use of an item on a block via a component.
+
+- `readonly handSlot: HandSlot`
 
 ### ItemCustomComponent [beta]
 
 Contains a set of events that will be raised for an item.
 
 - `onReleaseUse?: (arg0: ItemComponentReleaseUseEvent, arg1: CustomComponentParameters) => void`
+
+### ItemFilter [beta]
+
+Contains options for filtering items.
+
+- `excludeNamespaces?: string[]`
+- `includeNamespaces?: string[]`
 
 ### ItemFrameRotation [beta] (new type)
 
@@ -472,6 +601,40 @@ Contains a set of events that will be raised for an item.
 - `Clockwise45 = 'Clockwise45'` The displayed item is rotated 45 degrees clockwise.
 - `Clockwise90 = 'Clockwise90'` The displayed item is rotated 90 degrees clockwise.
 - `None = 'None'` The displayed item has no additional rotation.
+
+### ItemReleaseUseAfterEvent [beta]
+
+Contains information related to a chargeable item when the player has finished using the item and released the build action.
+
+- `readonly handSlot?: HandSlot`
+
+### ItemStartUseAfterEvent [beta]
+
+Contains information related to a chargeable item starting to be charged.
+
+- `readonly handSlot: HandSlot`
+
+### ItemStopUseAfterEvent [beta]
+
+Contains information related to a chargeable item has finished an items use cycle, or when the player has released the use action with the item.
+
+- `readonly handSlot?: HandSlot`
+
+### ItemUseAfterEvent [beta]
+
+Contains information related to an item being used on a block.
+
+- `readonly handSlot: HandSlot`
+
+### LavaFlammable [beta] (new type)
+
+- `Always = 'Always'`
+- `Never = 'Never'`
+
+### LootAlternativesEntry [beta] (new type)
+
+- `readonly children: LootPoolEntry[]` The child entries of this entry, in the order they are evaluated.
+- `readonly conditions: LootItemCondition[]` The conditions that must pass before any of the children are evaluated.
 
 ### MessageReceiveAfterEvent [beta] (new type)
 
@@ -511,24 +674,42 @@ Represents a player within the world.
 - `stopAllSounds(): void`
 - `stopSound(soundId: string): void`
 
-### PlayerDimensionChangeAfterEvent [beta]
+### PlayerInteractWithBlockAfterEvent [beta]
 
-Contains information related to changes to a player's dimension having been changed.
+Contains information regarding an event after a player successfully interacts with a block.
 
-- `readonly source: PlayerDimensionChangeSource`
+- `readonly handSlot: HandSlot`
 
-### PlayerDimensionChangeSource [beta] (new type)
+### PlayerInteractWithBlockBeforeEvent [beta]
 
-- `PlayerRespawn = 'PlayerRespawn'` The player respawned in another dimension after dying.
-- `Portal = 'Portal'` The player changed dimensions through a portal.
-- `TeleportCommand = 'TeleportCommand'` The player was teleported to another dimension by a command, such as /tp or /execute, or by a script teleport.
-- `Unknown = 'Unknown'` The cause of the dimension change is not known.
+Contains information regarding an event before a player interacts with a block.
+
+- `readonly handSlot: HandSlot`
+
+### PlayerInteractWithEntityAfterEvent [beta]
+
+Contains information regarding an event after a player successfully interacts with an entity.
+
+- `readonly handSlot: HandSlot`
+
+### PlayerInteractWithEntityBeforeEvent [beta]
+
+Contains information regarding an event before a player interacts with an entity.
+
+- `readonly handSlot: HandSlot`
+
+### PlayerPlaceBlockAfterEvent [beta]
+
+Contains information regarding an event where a player places a block.
+
+- `readonly handSlot: HandSlot`
 
 ### PlayerPlaceBlockBeforeEvent [beta] (new type)
 
 - `cancel: boolean` If set to true, cancels the block place event.
 - `readonly face: Direction` The face of the block that the new block is being placed on.
 - `readonly faceLocation: Vector3` Location relative to the bottom north-west corner of the block where the new block is being placed onto.
+- `readonly handSlot: HandSlot` The hand slot used to place the block.
 - `readonly permutationToPlace: BlockPermutation` The block permutation that will be placed if the event is not cancelled.
 - `readonly player: Player` Player that is placing the block for this event.
 
@@ -536,6 +717,12 @@ Contains information related to changes to a player's dimension having been chan
 
 - `subscribe(callback: (arg0: PlayerPlaceBlockBeforeEvent) => void, options?: BlockEventOptions): (arg0: PlayerPlaceBlockBeforeEvent) => void` Adds a callback that will be called before a block is placed by a player.
 - `unsubscribe(callback: (arg0: PlayerPlaceBlockBeforeEvent) => void): void` Removes a callback from being called before an block is placed by a player.
+
+### PlayerSwingStartAfterEvent [beta]
+
+Contains information regarding a player starting to swing their arm.
+
+- `readonly handSlot: HandSlot`
 
 ### PlayerUseNameTagAfterEvent [beta] (new type)
 
@@ -554,16 +741,14 @@ Contains information related to changes to a player's dimension having been chan
 - `Everyone = 'Everyone'`
 - `Off = 'Off'`
 
-### PortalActivateAfterEvent [beta] (new type)
+### PortalActivateAfterEvent [beta]
 
-- `readonly dimension: Dimension` The dimension in which the portal was activated, not its destination dimension.
-- `readonly location: Vector3` The coordinates of the ignition position used to activate the portal.
-- `readonly player?: Player` The player who directly activated the portal using an item, if known.
+- `readonly portalType: PortalType`
 
-### PortalActivateAfterEventSignal [beta] (new type)
+### PortalType [beta] (new type)
 
-- `subscribe(callback: (arg0: PortalActivateAfterEvent) => void): (arg0: PortalActivateAfterEvent) => void`
-- `unsubscribe(callback: (arg0: PortalActivateAfterEvent) => void): void`
+- `EndPortal = 'EndPortal'` An End portal.
+- `NetherPortal = 'NetherPortal'` A Nether portal.
 
 ### ServerMessageAfterEventSignal [beta] (new type)
 
@@ -576,6 +761,13 @@ Loot item function that modifies the type of a banner that drops.
 
 - `readonly baseColor: string`
 - `readonly patterns: BannerPattern[]`
+
+### SoundDefinitionFilter [beta]
+
+Criteria used to narrow a set of sound definitions.
+
+- `excludeNamespaces?: string[]`
+- `includeNamespaces?: string[]`
 
 ### SoundInstance [beta]
 
@@ -684,10 +876,11 @@ A class that wraps the state of a world - a set of dimensions and the environmen
 Contains a set of events that are available across the scope of the World.
 
 - `readonly chatSend: ChatSendAfterEventSignal`
+- `readonly chunkLoad: ChunkLoadAfterEventSignal`
+- `readonly chunkUnload: ChunkUnloadAfterEventSignal`
 - `readonly messageReceive: ServerMessageAfterEventSignal`
 - `readonly packSettingChange: PackSettingChangeAfterEventSignal`
 - `readonly playerUseNameTag: PlayerUseNameTagAfterEventSignal`
-- `readonly portalActivate: PortalActivateAfterEventSignal`
 - `readonly virtualContainerClose: VirtualContainerCloseAfterEventSignal`
 - `readonly virtualContainerItemChange: VirtualContainerItemChangeAfterEventSignal`
 
@@ -700,7 +893,7 @@ A set of events that fire before an actual action occurs.
 
 ## @minecraft/server-ui
 
-Stable 2.3.0, rc 2.4.0-rc.1.26.70-preview.26, beta 2.5.0-beta.1.26.70-preview.26. 10 names coming in the next stable, 4 beta-only.
+Stable 2.3.0, rc 2.5.0-rc.1.27.0-preview.20, beta 2.6.0-beta.1.27.0-preview.20. 12 names coming in the next stable, 2 beta-only.
 
 ### ButtonData [next stable] (new type)
 
@@ -713,6 +906,12 @@ Stable 2.3.0, rc 2.4.0-rc.1.26.70-preview.26, beta 2.5.0-beta.1.26.70-preview.26
 A customizable data driven (DDUI) form that lets you add buttons, labels, toggles, dropdowns, sliders, text fields, and more.
 
 - `multiButtonRow(buttons: ButtonData[], options?: MultiButtonRowOptions): CustomForm`
+
+### CustomFormOptions [next stable] (new type)
+
+Options for configuring a CustomForm.
+
+- `topCloseButtonVisible?: boolean | ObservableBoolean` Controls whether the form's top-right close button is visible.
 
 ### MessageBox [next stable]
 
@@ -730,10 +929,6 @@ Options for configuring a message box.
 
 - `visible?: boolean | ObservableBoolean` When false or bound to a false, the entire row is hidden.
 
-### CustomFormOptions [beta] (new type)
-
-- `topCloseButtonVisible?: boolean | ObservableBoolean` Controls whether the form's top-right close button is visible.
-
 ### MessageBoxBodyOptions [beta] (new type)
 
 ### SliderOptions [beta]
@@ -744,11 +939,11 @@ Options for configuring a slider component.
 
 ## @minecraft/server-graphics
 
-Stable 1.0.0, rc 1.0.0-rc.1.26.60-preview.23, beta 1.1.0-beta.1.26.70-preview.26. 0 names coming in the next stable, 0 beta-only.
+Stable 1.0.0, rc 1.0.0-rc.1.26.60-preview.23, beta 1.1.0-beta.1.27.0-preview.20. 0 names coming in the next stable, 0 beta-only.
 
 ## @minecraft/server-gametest
 
-No stable release: everything here is **[beta module]** (1.0.0-beta.1.26.70-preview.26). For automated tests in test worlds.
+No stable release: everything here is **[beta module]** (1.0.0-beta.1.27.0-preview.20). For automated tests in test worlds.
 
 ### FenceConnectivity [beta module] (new type)
 
@@ -1059,7 +1254,7 @@ Main class for GameTest functions, with helpers and data for manipulating the re
 
 ## @minecraft/server-admin
 
-No stable release: everything here is **[beta module]** (1.0.0-beta.1.26.70-preview.26). Bedrock Dedicated Server only.
+No stable release: everything here is **[beta module]** (1.0.0-beta.1.27.0-preview.20). Bedrock Dedicated Server only.
 
 ### AdminBeforeEvents [beta module] (new type)
 
@@ -1240,7 +1435,7 @@ A globally available object that returns a list of dedicated-server configured v
 
 ## @minecraft/server-net
 
-No stable release: everything here is **[beta module]** (1.0.0-beta.1.26.70-preview.26). Bedrock Dedicated Server only.
+No stable release: everything here is **[beta module]** (1.0.0-beta.1.27.0-preview.20). Bedrock Dedicated Server only.
 
 ### beforeEvents [beta module] (new type)
 
@@ -1463,7 +1658,9 @@ Represents the unique type of network packet.
 - `ClientboundMatchmakingStatePacket = 'ClientboundMatchmakingStatePacket'`
 - `ClientboundMusicPlaybackFailurePacket = 'ClientboundMusicPlaybackFailurePacket'`
 - `ClientboundOnlineMusicPlaybackResponsePacket = 'ClientboundOnlineMusicPlaybackResponsePacket'`
+- `ClientboundPackSettingsRemotePackCatalogPacket = 'ClientboundPackSettingsRemotePackCatalogPacket'`
 - `ClientboundPlayAudioContentPacket = 'ClientboundPlayAudioContentPacket'`
+- `ClientboundShiftCollectionsPacket = 'ClientboundShiftCollectionsPacket'`
 - `ClientboundStonecutterSetRecipePacket = 'ClientboundStonecutterSetRecipePacket'`
 - `ClientboundTextureShiftPacket = 'ClientboundTextureShiftPacket'`
 - `ClientboundUpdateSoundDataPacket = 'ClientboundUpdateSoundDataPacket'`
@@ -1523,7 +1720,6 @@ Represents the unique type of network packet.
 - `MobEquipmentPacket = 'MobEquipmentPacket'`
 - `ModalFormRequestPacket = 'ModalFormRequestPacket'`
 - `ModalFormResponsePacket = 'ModalFormResponsePacket'`
-- `MotionPredictionHintsPacket = 'MotionPredictionHintsPacket'`
 - `MoveActorAbsolutePacket = 'MoveActorAbsolutePacket'`
 - `MoveActorDeltaPacket = 'MoveActorDeltaPacket'`
 - `MovePlayerPacket = 'MovePlayerPacket'`
@@ -1761,7 +1957,7 @@ An error thrown when attempting to use a WebSocket while the socket is not conne
 
 ## @minecraft/debug-utilities
 
-No stable release: everything here is **[beta module]** (1.0.0-beta.1.26.70-preview.26). 
+No stable release: everything here is **[beta module]** (1.0.0-beta.1.27.0-preview.20). 
 
 ### collectPluginStats [beta module] (new type)
 
@@ -1951,6 +2147,7 @@ The display type for the table (e.g.
 Configuration options for registering a table-based diagnostics view.
 
 - `keyLabel?: string` Optional label for the key column of the table.
+- `showSearchBox?: boolean` Whether to show a search box that filters table rows by their key or displayed values using case-insensitive matching.
 - `tableType: DiagnosticsTableDisplayType` The display type for the table (e.g.
 - `valueLabels?: string[]` Optional array of labels for the value columns of the table.
 
@@ -1974,6 +2171,34 @@ Disable watchdog slow and spike warnings per plugin.
 ### PluginStats [beta module] (new type)
 
 - `plugins: HandleCounts[]`
+
+### ProfilerError [beta module] (new type)
+
+Error thrown when a script profiler operation fails.
+
+- `readonly reason: ProfilerErrorReason` Identifies why the script profiler operation failed.
+
+### ProfilerErrorReason [beta module] (new type)
+
+Reasons that a script profiler operation can fail.
+
+- `CaptureSaveFailed = 'CaptureSaveFailed'` Stopping the profiler did not produce any capture files, or at least one capture file could not be saved.
+- `DebuggerUnavailable = 'DebuggerUnavailable'` The server script debugger is unavailable.
+- `LabelFailed = 'LabelFailed'` The script runtime could not set the profiler label for the current invocation.
+
+### profilerManager [beta module] (new type)
+
+Manager for the profiler.
+
+### ProfilerManager [beta module] (new type)
+
+Manager for the profiler.
+
+- `readonly isProfilingActive: boolean` true if a script CPU-profile capture is currently active, otherwise false.
+- `profileMessage(message: string): void` Emits a timestamped log message to the profiler.
+- `profileScope(label: string, callback: () => void): void` Invokes the callback once synchronously inside a dynamically labeled engine profiler zone and, during an active script CPU-profile capture, a custom-labeled native frame.
+- `startProfiler(): void` Starts a script CPU-profile capture.
+- `stopProfiler(): void` Stops the active script CPU-profile capture and saves the recorded profile in the profiles subdirectory of the game's logging directory.
 
 ### RuntimeStats [beta module] (new type)
 

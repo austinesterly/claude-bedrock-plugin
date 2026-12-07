@@ -1,6 +1,143 @@
 # Experimental and upcoming features in recent changelogs (generated)
 
-Generated on **2026-11-30** from feedback.minecraft.net (official Zendesk API). Each release lists its "Experimental ..." sections word for word, then other bullets that mention an experiment or beta (often a feature graduating out of an experiment). Newest first. Toggle names are as Mojang writes them in world settings > Experiments.
+Generated on **2026-12-07** from feedback.minecraft.net (official Zendesk API). Each release lists its "Experimental ..." sections word for word, then other bullets that mention an experiment or beta (often a feature graduating out of an experiment). Newest first. Toggle names are as Mojang writes them in world settings > Experiments.
+
+## Minecraft Beta & Preview - 27.0.20 (2026-12-02)
+
+Source: https://feedback.minecraft.net/hc/en-us/articles/50854070328845-Minecraft-Beta-Preview-27-0-20
+
+### Experimental Technical Updates
+
+#### API
+
+Adds `includeNamespaces` and `excludeNamespaces` to `ItemFilter`. Items with a namespace in `includeNamespaces` will pass the filter, while items with a namespace in `excludeNamespaces` will be rejected. `excludeNamespaces` takes priority over `includeNamespaces`
+- Added `showSearchBox` property to `DiagnosticsTableViewOptions` inside `debug-utilities` module
+- Fixed a bug where each live diagnostics tab could only contain a single view (chart or table).
+- Fixed a bug where live diagnostics tab data someones wouldn't update correctly.
+- Fixed incorrect tooltip overflow message for shulker box items when modifying contents through `ItemInventoryComponent.container` (MCPE-244268 )
+- Added a new API into the `@minecraft/debug-utilities` module for interacting with the profiler
+  - Added new class `ProfilerManager` and `profilerManager` instance.
+  - This new class includes methods for starting, stopping and checking if a profile is active, alongside methods for adding custom profiler scopes and messages.
+  - Added `ProfilerError` class and `ProfilerErrorReason` enum for error handling with profiler API interactions.
+- Added `PortalType` enum and `PortalActivateAfterEvent.portalType` property to `@minecraft/server` in `beta`
+- `world.afterEvents.portalActivate` now also fires when a player activates an End portal by inserting the final Eye of Ender or when the Ender Dragon dies and spawns the End exit portal, reporting the portal's center as its location
+- Adds `includeNamespaces` and `excludeNamespaces` to `SoundDefinitionFilter`. If a Sound Definition has a namespace listed in `includeNamespaces`, it will be accepted by the filter. If a Sound Definition has a namespace listed in `excludeNamespaces`, it will be excluded by the filter. `excludeNamespaces` takes priority over `includeNamespaces`
+- Adds `includeNamespaces` and `excludeNamespaces` to the beta version of `EntityEventOptions` filter. If an entity has a namespace listed by `includeNamespaces`, the event will trigger. If an entity has a namespace listed by `excludeNamespaces`, the event will not trigger. `excludeNamespaces` takes priority over `includeNamespaces`
+- Adds `includeNamespaces` and `excludeNamespaces` to `BlockEventOptions`. If `includeNamespaces` is set, this event will only fire if the namespace of the impacted block is listed. If `excludeNamespaces` is set, this event will not fire if the namespace of the impacted block is listed. `excludeNamespaces` takes priority over `includeNamespaces`
+- Added beta method `Entity.getHitboxes()` to read an entity's hit-detection boxes
+- Added the beta `world.afterEvents.chunkLoad` and `world.afterEvents.chunkUnload` events for server chunk scripting availability transitions
+- Added the `speedModifier` property to the beta `minecraft:climbable` script API component, which returns the factor by which the default climbing speed is adjusted
+- Added beta Script API access to the `minecraft:flammable` block component through `BlockFlammableComponent`. This API allows access to the 4 properties in `minecraft:flammable`: "catchChanceModifier", "destoryChanceModifier", "lavaFlammable", and "infiniteBurning".
+
+##### Loot Tables
+
+- Added the `alternatives` loot pool entry type, which uses the first entry in its `children` array whose conditions pass, requiring the Upcoming Creator Features experiment and a `format_version` of `1.27.0` or higher
+  - The `alternatives` entry's own `conditions` are checked before any of its `children`
+  - The chosen child takes part in the pool's weighted selection using its own `weight` and `quality`, and applies its own `functions` and `pools`
+  - Children can be any entry type, including nested `alternatives` entries
+  - `weight`, `quality`, `functions`, and `pools` set directly on an `alternatives` entry are ignored and report a content log warning
+  - A content log warning is reported when a child without `conditions` prevents the children after it from ever being picked
+- Loot pool entry `type` values can now use the optional `minecraft:` namespace, such as `minecraft:item`, with the Upcoming Creator Features experiment and a `format_version` of `1.27.0` or higher
+
+###### Example
+
+The following loot table drops a diamond when the mob was killed by a player or their pet, and otherwise drops a stick:
+{ "format_version": "1.27.0", "pools": [ { "rolls": 1, "entries": [ { "type": "minecraft:alternatives", "children": [ { "type": "minecraft:item", "name": "minecraft:diamond", "conditions": [ { "condition": "killed_by_player_or_pets" } ] }, { "type": "minecraft:item", "name": "minecraft:stick" } ] } ] } ] }
+
+##### LootAlternativesEntry
+
+- Added beta class `LootAlternativesEntry` to `@minecraft/server` to read `alternatives` loot pool entries, which are available with the Upcoming Creator Features experiment
+  - Added read-only property `children` that returns the child entries in the order they are evaluated
+  - Added read-only property `conditions` that returns the conditions checked before the children are evaluated
+  - `LootPool.entries` includes `alternatives` entries in beta, and omits them in stable versions
+
+##### Sounds
+
+- In `beta`, `Dimension.playSound` can now use the broadcast option when passing in an entity as a location
+
+#### Blocks
+
+- Added an optional `speed_modifier` field to the experimental `minecraft:climbable` block component. This modifier will be removed in an upcoming preview
+- A `minecraft:collision_box` component using a voxel shape ID now falls back to the default shape if the shape is completely out of collision bounds (16x24x16). The default voxel shape for collision is a full unit cube.
+- Applying transformations through the `minecraft:transformation` component will no longer cause the `minecraft:collision_box` component to go out of bounds.
+  - If the applied transformation causes a collision box to partially go out of bounds, it will clamp the shape to the allowed collision bounds with a warning.
+  - If the applied transformation causes a collision box to completely go out of bounds, it will fall back to the default shape
+- Added the experimental `minecraft:flammable` block component, which defines a new field "infinite_burning" that allows fires on top of the block to burn indefinitely. Upcoming Creator Features experiment to be turned on
+
+##### Voxel Shapes
+
+- Vanilla blocks now get their support from support voxel shapes when the Voxel Shapes experiment is enabled
+  - Walls give Center support on their connected sides
+  - Hanging signs and anvils give Center support on their top face
+  - Cauldrons, enchanting tables, farmland, dirt paths, stonecutters, and end portal frames give Center support on their sides, and end portal frames with an eye also give it on their top face
+  - Structure blocks give support on every face
+- More vanilla blocks get their support from support voxel shapes when the Voxel Shapes experiment is enabled, including hoppers, glass panes, and corner stairs
+  - Inner corner stairs give support on both of their full sides
+  - Outer corner stairs no longer give support on their back face, since they only cover part of it
+  - Border blocks and the new walls give Center support on their connected sides, like other walls
+- More vanilla blocks get their support from support voxel shapes when the Voxel Shapes experiment is enabled, including concrete and wool slabs and stairs, calcite blocks, snow bricks, packed ice bricks, red shrubs, and shelf mushrooms
+  - Inner corner stairs give support on both of their full sides
+  - Outer corner stairs no longer give support on their back face, since they only cover part of it
+
+#### Gameplay
+
+- With Offhand Parity enabled, Shields now lower when Use is released even when the other hand holds a charged Crossbow
+
+#### Graphics
+
+- With Offhand Parity enabled, charged offhand Crossbows no longer hide main-hand items
+- Fixed emissive blocks in hand not glowing on medium block light quality settings
+
+#### Off-hand Parity
+
+- Main-hand Spears no longer inherit the off-hand Spear's charging rotation in first-person or third-person view with the Off-hand Parity experiment enabled
+- Off-hand Tridents now use mirrored Riptide poses in first- and third-person views with the Off-hand Parity experiment enabled
+- Off-hand Spyglasses now align with the corresponding eye in third-person view with the Off-hand Parity experiment enabled
+- Fire Aspect and other on-hit enchantment effects now work with Spears held in the off-hand (MCPE-244409 )
+- Spears held in the off-hand no longer move when attacking with the main hand in third-person view
+- Off-hand attachable items now receive first-person breathing bob when view bobbing and the Off-hand Parity experiment are enabled
+- Pointed Dripstone, Sulfur Spikes, and Icicles held in the off-hand now mirror their main-hand positioning in third-person view (MCPE-244432 )
+- Locked off-hand items now display their item-lock indicator in the hotbar when the `showtags` gamerule and the Off-hand Parity experiment are enabled
+- The off-hand hotbar slot now has rounded corners, matching Java Edition (MCPE-244406 )
+- Filling a Glass Bottle from the off-hand in Creative Mode now produces only one Water Bottle (MCPE-244441 )
+- Respawn Anchors now prioritize charging from the offhand if they can, before being used when fully charged
+- Off-hand Spears now turn in the viewing direction while held or charged in third-person view with the Off-hand Parity experiment enabled
+- The off-hand hotbar slot background now matches the opacity of the main hotbar with the Off-hand Parity experiment enabled
+- Off-hand Spears keep their third-person holding pose while the main-hand Spear jabs
+- Goat Horns now face the correct direction when blown in the off-hand in third-person view (MCPE-244504 )
+- Heavy Cores held in the off-hand now match their main-hand size in third-person view (MCPE-244503 )
+- Candles held in the off-hand can now be placed on Cakes when the player cannot eat the Cake (MCPE-244562 )
+- Increased the gap between the off-hand slot and hotbar to match Java Edition (MCPE-244577 )
+- Spears held in the off-hand now mirror the main-hand arm animation during swimming and crawling in third-person view (MCPE-244520 )
+- Fixed a crash when entering Crosshair mode in Editor while holding an item in the off-hand slot (MCPE-244571 )
+- Bows and Crossbows now show their charging animations in the hotbar and off-hand slot while being used (MCPE-244169 )
+- Arms now sway naturally while holding a charged Crossbow in third-person view (MCPE-244416 )
+- Available with the Off-hand Parity experiment enabled
+- HUD interaction prompts now show actions available with the item in your off-hand when the item in your main hand has no interaction available
+
+#### Pack Settings
+
+- Fixed issue where when creating a world, pack settings that were set on some packs would not be saved during the world's creation
+
+### Other experiment and beta mentions
+
+- Added `@minecraft/server` version 2.14.0-beta
+- Released `world.afterEvents.portalActivate`, `PortalActivateAfterEventSignal`, and `PortalActivateAfterEvent` with its `player`, `dimension`, and `location` properties in version 2.13.0, while `portalType` and `PortalType` remain in beta
+- Added beta property `handSlot` to `ItemUseBeforeEvent`, `ItemUseAfterEvent`, `ItemStartUseAfterEvent` and `ItemCompleteUseAfterEvent` to identify the hand used
+- Added optional beta property `handSlot` to `ItemReleaseUseAfterEvent` and `ItemStopUseAfterEvent`, which is `undefined` when no item was being used
+- Added beta property `handSlot` to `ItemComponentUseEvent` and `ItemComponentUseOnEvent` to identify the hand that triggered the custom component event
+- The `carry_over_block_entity_data` loot function, including its `dynamic_properties` and `entity_storage` options, no longer requires the Upcoming Creator Features experiment
+- Added beta property `handSlot` to `PlayerInteractWithBlockBeforeEvent`, `PlayerInteractWithBlockAfterEvent`, `PlayerInteractWithEntityBeforeEvent` and `PlayerInteractWithEntityAfterEvent` to identify the hand used
+- Added beta property `handSlot` to `PlayerPlaceBlockBeforeEvent` and `PlayerPlaceBlockAfterEvent` to identify the hand used to place the block
+- Added beta property `handSlot` to `BlockComponentPlayerInteractEvent` to identify the hand used to interact with the block
+- Added beta property `handSlot` to `BlockComponentPlayerPlaceBeforeEvent` to identify the hand used to place the block
+- Moved the `source` property from beta to `2.13.0`
+- Moved the `PlayerDimensionChangeSource` enum and its values `Portal`, `TeleportCommand`, `PlayerRespawn`, and `Unknown` from beta to `2.13.0`
+- Added beta property `handSlot` to identify the hand used to swing
+- Released version 2.5.0 and added 2.6.0 beta of `@minecraft/server-ui`
+- The `entity_storage` field of `minecraft:block_entity` no longer requires the Upcoming Creator Features experiment
+- Added a new `minecraft:on_collision` entity component, available to entity definitions using the `beta` format version, which runs an entity event when another entity's collision box touches or overlaps the entity's collision box
+- Added a new `minecraft:deals_no_collision_damage` entity component, available to entity definitions using the `beta` format version, which stops entities that collide into the entity from taking collision damage
 
 ## Minecraft Beta & Preview - 26.70.26 (2026-11-17)
 
@@ -989,48 +1126,6 @@ Source: https://feedback.minecraft.net/hc/en-us/articles/48740748263565-Minecraf
   - `/time query time` - Outputs the Overworld clock's current time
 - Replaced `/time set <TimeSpec>` with `/time set <TimeMarker> (next|previous|stay)` under the Creator World Clocks Features experiment
   - Sets the Overworld clock to the occurrence of the time marker. By default this is `next` and works the same as the old `TimeSpec` variation
-
-## Minecraft Beta & Preview - 26.60.21 (2026-09-02)
-
-Source: https://feedback.minecraft.net/hc/en-us/articles/48602411551629-Minecraft-Beta-Preview-26-60-21
-
-### Experimental Technical Updates
-
-#### API
-
-- Custom restart time set in `WorldClockOnRestartBeforeEvent` now properly overrides Overworld clock
-- Changes `LevelStorage.saveHold()` to return a `Promise<void>` which resolves when the hold has finished processing in `@minecraft/server-admin` in `beta`
-- Changes `LevelStorage.saveQuery()` to return a `Promise<LevelStorageQuerySnapshotFile[]>` which resolves when the query has finished processing in `@minecraft/server-admin` in `beta`
-- Changes `LevelStorage.saveResume()` to return a `Promise<void>` which resolves when the resume has finished processing in `@minecraft/server-admin` in `beta`
-- Added `class PlayerCraftRecipeAfterEvent` to `beta`
-- Added `class PlayerCraftRecipeAfterEventSignal` to `beta`
-- Added `interface PlayerCraftRecipeEventOptions` to `beta`
-- Added `property WorldAfterEvents.playerCraftRecipe` to `beta`
-- Added `class BlockRecipeCraftingComponent` to `beta` for accessing the slots/recipe relating to player crafting UIs (currently only `minecraft:stonecutter_block`)
-- Added `class RecipeCraftingContext` to `beta`
-- Added `class InvalidRecipeError` to `beta`
-
-##### Server-ui
-
-- Released version 2.3.0 of `@minecraft/server-ui`.
-- Added 2.4.0 beta of `@minecraft/server-ui`.
-
-#### Custom Dimensions
-
-- Added the `minecraft:clouds` component, letting custom dimensions configure the height at which clouds render. No component means clouds do not render.
-
-#### Graphical
-
-- Fixed a bug where ghost lights would exist when rapidly removing point light blocks
-- Introduced new metrics when deciding point light importance
-- Improved light ranking when deciding point light importance
-- Introduced score easing during point light ranking
-
-### Other experiment and beta mentions
-
-- Added `@minecraft/server` version 2.12.0-beta
-- Releasing `TextPrimitive.lineGapHeight` from beta to 2.11.0.
-- Released `Dimension.spawnXp` from beta to scripts version `2.11.0`
 
 ## Minecraft: Bedrock Edition 26.40 (2026-07-31)
 

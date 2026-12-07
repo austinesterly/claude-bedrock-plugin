@@ -342,11 +342,14 @@ const EXPERIMENTAL = {
   "minecraft:climbable": "Upcoming Creator Features and the beta block format version (Preview 26.70.24)",
   "minecraft:entity_rotation_always_follows_head": "the beta entity format version (Preview 26.70.23)",
   "minecraft:spherical_look_control": "the beta entity format version (Preview 26.70.23)",
+  "minecraft:on_collision": "the beta entity format version (Preview 27.0.20)",
+  "minecraft:deals_no_collision_damage": "the beta entity format version (Preview 27.0.20)",
 };
 function experimentCheck(file, id, comps) {
   for (const [k, toggle] of Object.entries(EXPERIMENTAL)) if (comps?.[k] !== undefined) warn(file, `${id}: ${k} needs ${toggle}; keep it out of release builds`);
   const be = comps?.["minecraft:block_entity"];
-  if (be?.entity_storage) warn(file, `${id}: block_entity.entity_storage needs Upcoming Creator Features`);
+  if (be?.entity_storage) warn(file, `${id}: block_entity.entity_storage needs Upcoming Creator Features in stable 26.60 and 26.70 (no toggle from Preview 27.0.20)`);
+  if (comps?.["minecraft:flammable"]?.infinite_burning !== undefined) warn(file, `${id}: flammable.infinite_burning needs Upcoming Creator Features (Preview 27.0.20); keep it out of release builds`);
   if (be?.container) warn(file, `${id}: block_entity.container needs Upcoming Creator Features in stable 26.60 (no toggle from Preview 26.70.23 at format 1.26.20+)`);
   const cb = comps?.["minecraft:collision_box"];
   if (typeof cb === "string") warn(file, `${id}: collision_box naming a voxel shape needs the Voxel Shapes experiment and format 1.26.70 (Preview 26.70.23); use an array of boxes in shipped packs`);

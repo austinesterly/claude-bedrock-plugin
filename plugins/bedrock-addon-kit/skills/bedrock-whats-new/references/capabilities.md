@@ -1,6 +1,6 @@
-# What creators can do (as of 26.60 stable, 26.70 in Preview)
+# What creators can do (as of 26.60 stable, 26.70 next, 27.0 in Preview)
 
-Curated 2026-10-06, updated 2026-11-16. "Stable" = works in a world with no experiments. Check `api-surface.md` for exact Script API names.
+Curated 2026-10-06, updated 2026-12-07. "Stable" = works in a world with no experiments. Check `api-surface.md` for exact Script API names.
 
 ## Works with no experiments
 
@@ -27,7 +27,9 @@ Curated 2026-10-06, updated 2026-11-16. "Stable" = works in a world with no expe
 |---|---|---|
 | `world.beforeEvents.chatSend` (chat parsing) | Beta APIs | Beta only. Use slash commands |
 | Block containers (`block_entity.container`, up to 54 slots, `show_ui_on_interaction`) | Upcoming Creator Features | Experimental in stable 26.60; no toggle from Preview 26.70.23, so stable once 26.70 ships |
-| Block `entity_storage` | Upcoming Creator Features | Experimental through Preview 26.70.23 |
+| Block `entity_storage` | Upcoming Creator Features | Experimental in 26.60 and 26.70; no toggle from Preview 27.0.20 |
+| Entity `on_collision`, `deals_no_collision_damage` | Beta entity format version | Experimental from Preview 27.0.20 |
+| Loot `alternatives` entries, block `flammable.infinite_burning` | Upcoming Creator Features | Experimental from Preview 27.0.20 |
 | Virtual containers (chest-style screens with no block, `VirtualContainer`) | Beta APIs | Beta from Preview 26.70.24 |
 | Block `minecraft:climbable` | Upcoming Creator Features, beta block format | Experimental from Preview 26.70.24 |
 | `neighbor_change`, `vibration_properties`, `enchantment_power_transmitter` block components; named ticks script API | Upcoming Creator Features / Beta APIs | Experimental in stable 26.60; released in Preview 26.70.23 |

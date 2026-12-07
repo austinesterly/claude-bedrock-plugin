@@ -2,9 +2,23 @@
 
 Curated from the official changelogs on feedback.minecraft.net (links in `current-versions.md`). Newest first. Each entry keeps only what changes how add-ons are built: new stable APIs and components, things that left experiments, and stricter parsing that can break existing files. The refresh routine appends new releases here.
 
-Last curated: 2026-11-23 (through stable 26.63 and Preview 26.70.26).
+Last curated: 2026-12-07 (through stable 26.63 and Preview 27.0.20).
 
-## 26.70 (in Preview since 2026-10-13; latest Preview 26.70.26)
+## 27.0 (in Preview since 2026-12-02; latest Preview 27.0.20)
+
+Preview moved from 26.70.26 to 27.0.20 before 26.70 reached stable, so 26.70 should ship stable first, with 27.0 the release after it. Script API: `@minecraft/server` 2.13.0 released in Preview (npm `rc` 2.13.0-rc.1.27.0-preview.20) and 2.14.0-beta added; `server-ui` 2.5.0 released and 2.6.0-beta added.
+- **Script API 2.13.0:** `BlockEntityStorageComponent`, `BlockEntityStorageInfo` and `ItemBlockEntityStorageComponent` leave beta; `world.afterEvents.portalActivate` (`player`, `dimension`, `location`; `portalType` stays beta); `PlayerDimensionChangeAfterEvent.source` and `PlayerDimensionChangeSource`; `Entity.getItemInHandSlot`, `setItemInHandSlot`, `isHoldingItem` and the `HandSlot` enum (`Mainhand`, `Offhand`). `server-ui` 2.5.0 releases `CustomFormOptions.topCloseButtonVisibility`.
+- **No longer need Upcoming Creator Features:** `minecraft:block_entity` `entity_storage`, and the `carry_over_block_entity_data` loot function with `dynamic_properties` and `entity_storage`.
+- **Can break packs:** script modules declaring `script_eval` need explicit host approval before they run (on Bedrock Dedicated Server, `"allow_eval": true` in `config/<module-uuid>/permissions.json` or `config/default/permissions.json`); `onPlayerInteract` and `beforeOnPlayerPlace` only fire from block permutations that list the custom component. `PlayerSwingStartAfterEvent.heldItemStack` reports the swinging hand's item.
+- **`minecraft:behavior.summon_entity`:** `sphere` shape, `shape_y_offset`, `random_offset`, `randomize_rotation`, `snap_to_ground_reach` (required with `sphere` or `shape_y_offset`), `on_step_start`, `spawn_particle`, `require_target_to_start` / `require_target_to_continue`, `look_at_target`, `facing`. **At format 1.27.0** steps without `base_delay` summon on the same tick, and choice `weight` defaults to 1 and must be a whole number from 1 to 10000000.
+- Look goals (`look_at_target`, `look_at_player`, `look_at_entity`, `look_at_trading_player`, `random_look_around`, `random_look_around_and_sit`) gain `turn_speed_vertical` / `turn_speed_horizontal`.
+- Entity `minecraft:projectile` at format 1.26.70+: `lifetime` (min/max seconds) and `on_expire` (`spawn_aoe_cloud`, `spawn_chance`). New `minecraft:immovable` component. New filter `is_owned_by_self`. `minecraft:rideable` seat `rotate_rider_by` / `lock_rider_rotation` work again at format 1.26.60+.
+- Beta entity format only: `minecraft:on_collision` (runs an event when collision boxes touch; `triggers` with `event`, `filters`, `target`, `collides_with`, `trigger_mode` `once_per_contact` or `continuous`; needs `minecraft:is_collidable`) and `minecraft:deals_no_collision_damage` (stops `fly_into_wall` damage). Entity event response `spawn_group` is listed but still under development.
+- **Particles at format 1.27.0** validate curves: `linear` 1 to 100 nodes, `bezier` exactly 4, `catmull_rom` 4 to 100; names can't be empty; bezier chains use a `nodes` array. `particle_lifetime_events` now fire in timeline order.
+- Molang: hand slot queries accept `'slot.weapon.mainhand'` / `'slot.weapon.offhand'`, equipment slot queries accept `'main_hand'` / `'off_hand'` (so `query.cooldown_time_remaining('main_hand')` now reads the held item, not a category named main_hand). `MolangVariableMap` accepts `v.` prefixes and uppercase names. Block culling with `cull_against_full_and_opaque: false` is fixed.
+- Experimental: `alternatives` loot pool entry and optional `minecraft:` prefixes on entry types (Upcoming Creator Features, loot table format 1.27.0) with beta `LootAlternativesEntry`; block `minecraft:flammable` `infinite_burning` (Upcoming Creator Features) and beta `BlockFlammableComponent`; `climbable` `speed_modifier` (to be removed again); voxel-shape collision boxes fall back to a full cube when out of bounds and transformed boxes are clamped; beta `handSlot` on item, interact, place and swing events, `Entity.getHitboxes()`, `world.afterEvents.chunkLoad` / `chunkUnload`, namespace filters on `ItemFilter`, `SoundDefinitionFilter`, `EntityEventOptions`, `BlockEventOptions`, `PortalType`, `debug-utilities` profiler API; more Off-hand Parity fixes.
+
+## 26.70 (in Preview 2026-10-13 to 2026-12-01; last Preview 26.70.26; not yet stable)
 
 Script API: `@minecraft/server` 2.12.0 released in Preview (stable when 26.70 ships); 2.13.0-beta added. Stable is 2.11.0 since 26.60 shipped on 2026-10-23.
 - **Points of interest leave experiments:** POI types with hierarchical tags in behavior packs and `/locate poi`. POI definitions follow behavior pack stacking order.
